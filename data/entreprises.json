@@ -1,0 +1,20 @@
+[
+  {
+    "company_id": "company_1",
+    "nom": "Stratégie & Conseil SAS",
+    "type": "SARL",
+    "activite": "conseil en stratégie",
+    "tva_regime": "réel normal",
+    "tva_taux": 0.20,
+    "activite_immobiliere": false
+  },
+  {
+    "company_id": "company_2",
+    "nom": "Location Meublée Dupont",
+    "type": "LMNP",
+    "activite": "location meublée non professionnelle",
+    "tva_regime": "non assujetti",
+    "tva_taux": null,
+    "activite_immobiliere": true
+  }
+]

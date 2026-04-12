@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "run_id": "20260410_2320",
+    "company_id": "company_2",
+    "prompt_version": "v1.0",
+    "model": "claude-sonnet-4-6"
+  },
+  "results": [
+    {
+      "operation_id": "op_901",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.55,
+          "reasoning": "1. DOCUMENT : Le ticket retourné (uuid-c2-f1a2) affiche un montant total TTC de 800 € mais aucune ligne de détail (invoice_lines: null). Il est impossible de connaître la composition exacte de l'achat.\n\n2. ANALYSE : Le libellé \"IKEA - Accessoires / déco\" est volontairement générique. Chez IKEA, ce type de ticket peut couvrir aussi bien des articles de décoration à quelques euros (cadres, bougies, coussins) que des meubles de valeur unitaire élevée (étagère KALLAX, commode HEMNES, etc.).\n\n3. VÉRIFICATION DU SEUIL : Le montant global de 800 € TTC dépasse le seuil de 500 € TTC applicable en LMNP non assujetti. Toutefois, la règle s'applique par unité et non par facture. Sans le détail des articles et de leur prix unitaire, il est impossible de déterminer si un ou plusieurs articles franchissent individuellement le seuil.\n\n4. COHÉRENCE : La catégorie \"Mobilier\" en charge (compte 6064) pourrait être correcte si tous les articles sont des accessoires décoratifs à faible valeur unitaire. Elle serait incorrecte si un ou plusieurs meubles ont une valeur unitaire >= 500 € TTC, auquel qu'une reclassification vers le compte 2184 (Mobilier immobilisé) ou un split_operation seraient nécessaires.\n\n5. DÉCISION : Confidence 0.55 < 0.7, human_review obligatoire. Le ticket est incomplet (pas de lignes), le libellé est ambigu, et l'enjeu fiscal en LMNP est significatif (risque de double déduction en cas d'erreur). Un comptable doit demander au client le ticket détaillé avec les articles et prix unitaires pour trancher."
+        }
+      ]
+    },
+    {
+      "operation_id": "op_903",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.62,
+          "reasoning": "\nÉtape 1 — DOCUMENT : Facture de 1 800 € TTC composée de 3 lignes : main-d'œuvre (400 €), pièces détachées (200 €), remplacement complet brûleur (1 200 €).\n\nÉtape 2 — ANALYSE : La facture est mixte. Deux lignes (main-d'œuvre + pièces) totalisent 600 € et sont clairement en charge car < 500 € unitaires. La troisième ligne \"remplacement complet brûleur\" à 1 200 € TTC dépasse le seuil et est un composant durable de la chaudière.\n\nÉtape 3 — VÉRIFICATION SEUIL : LMNP non assujettie TVA → seuil TTC 500 €. Brûleur = 1 200 € TTC >= 500 € → potentiellement immobilisable. Main-d'œuvre (400 €) et pièces (200 €) < 500 € → charge certaine.\n\nÉtape 4 — COHÉRENCE : La catégorie actuelle \"Entretien et réparations\" (cat_id 8) peut être correcte si le remplacement est à l'identique, mais incorrecte s'il prolonge la durée de vie du bien. Le libellé \"remplacement complet brûleur\" est ambigu : remplacement à l'identique (charge 6152) ou amélioration prolongeant la durée de vie (immo 2315) ? Les règles LMNP imposent d'escalader en human_review en cas de doute.\n\nÉtape 5 — DÉCISION : human_review obligatoire selon les règles LMNP spécifiques. Split possible si le remplacement est qualifié d'amélioration : 600 € en charge (cat 8) + 1 200 € en immobilisation (cat 13 / compte 2315).\n"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_902",
+      "runs": [
+        {
+          "decision": "split_operation",
+          "confidence_score": 0.97,
+          "reasoning": "\nÉTAPE 1 — DOCUMENT : Facture Darty, 3 lignes : Grille-pain Tefal 120,00 € TTC / Aspirateur Dyson 490,00 € TTC / Four Smeg 1 890,50 € TTC. Total TTC = 2 500,50 €, cohérent avec le débit bancaire.\n\nÉTAPE 2 — ANALYSE : Trois articles d'électroménager distincts, chacun à évaluer individuellement au regard du seuil d'immobilisation.\n\nÉTAPE 3 — VÉRIFICATION DU SEUIL : Entreprise LMNP non assujettie à la TVA → seuil = 500 € TTC par unité. Grille-pain 120 € < 500 € → charge. Aspirateur 490 € < 500 € (strictement inférieur) → charge. Four Smeg 1 890,50 € >= 500 € ET durée d'utilisation > 1 an → immobilisation.\n\nÉTAPE 4 — COHÉRENCE : La catégorie actuelle (Électroménager en charge, id 9) est incorrecte pour le Four Smeg. La facture est mixte : une partie doit rester en charge, l'autre doit être immobilisée.\n\nÉTAPE 5 — DÉCISION : split_operation. Part en charge = 610,00 € (grille-pain + aspirateur, compte 6063, catégorie 9). Part immobilisée = 1 890,50 € (four Smeg, compte 2184, catégorie 11 — Mobilier/Électroménager immobilisé, durée d'amortissement recommandée : 5 ans selon règles LMNP).\n"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "company_id": "company_1",
+    "company_type": "SARL",
+    "operation_id": "op_891",
+    "date": "2024-03-10",
+    "wording": "IKEA - Mobilier bureau",
+    "amount_eur": -1240.0,
+    "category": "Mobilier",
+    "category_id": 11,
+    "file_uuid": "uuid-c1-f1a2"
+  },
+  {
+    "company_id": "company_1",
+    "company_type": "SARL",
+    "operation_id": "op_892",
+    "date": "2024-04-15",
+    "wording": "Amazon - Fournitures bureau",
+    "amount_eur": -38.5,
+    "category": "Fournitures",
+    "category_id": 7,
+    "file_uuid": "uuid-c1-f2b3"
+  },
+  {
+    "company_id": "company_1",
+    "company_type": "SARL",
+    "operation_id": "op_893",
+    "date": "2024-05-02",
+    "wording": "Apple Store - MacBook Pro 14\"",
+    "amount_eur": -2149.0,
+    "category": "Matériel informatique",
+    "category_id": 2,
+    "file_uuid": "uuid-c1-f3c4"
+  },
+  {
+    "company_id": "company_1",
+    "company_type": "SARL",
+    "operation_id": "op_894",
+    "date": "2024-06-18",
+    "wording": "Leroy Merlin - Aménagement bureau",
+    "amount_eur": -3800.0,
+    "category": "Aménagement du local",
+    "category_id": 3,
+    "file_uuid": "uuid-c1-f4d5"
+  },
+  {
+    "company_id": "company_1",
+    "company_type": "SARL",
+    "operation_id": "op_895",
+    "date": "2024-07-30",
+    "wording": "Amazon - Ramette papier",
+    "amount_eur": -24.9,
+    "category": "Fournitures",
+    "category_id": 7,
+    "file_uuid": "uuid-c1-f5e6"
+  },
+  {
+    "company_id": "company_1",
+    "company_type": "SARL",
+    "operation_id": "op_896",
+    "date": "2024-09-01",
+    "wording": "Prestataire IT - Dév. outil interne",
+    "amount_eur": -4500.0,
+    "category": "Logiciels & Internet",
+    "category_id": 6,
+    "file_uuid": "uuid-c1-f6f7"
+  },
+  {
+    "company_id": "company_2",
+    "company_type": "LMNP",
+    "operation_id": "op_901",
+    "date": "2024-05-23",
+    "wording": "IKEA - Accessoires / déco",
+    "amount_eur": -800.0,
+    "category": "Mobilier",
+    "category_id": 1,
+    "file_uuid": "uuid-c2-f1a2"
+  },
+  {
+    "company_id": "company_2",
+    "company_type": "LMNP",
+    "operation_id": "op_902",
+    "date": "2024-07-13",
+    "wording": "Darty - Electroménager",
+    "amount_eur": -2500.5,
+    "category": "Électroménager",
+    "category_id": 9,
+    "file_uuid": "uuid-c2-f2b3"
+  },
+  {
+    "company_id": "company_2",
+    "company_type": "LMNP",
+    "operation_id": "op_903",
+    "date": "2024-06-18",
+    "wording": "Maintenance chaudière",
+    "amount_eur": -1800.0,
+    "category": "Entretien et réparations",
+    "category_id": 8,
+    "file_uuid": "uuid-c2-f4d5"
+  }
+]

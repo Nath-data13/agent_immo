@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "run_id": "20260410_2355",
+    "company_id": "company_2",
+    "prompt_version": "v1.0",
+    "model": "claude-sonnet-4-6"
+  },
+  "results": [
+    {
+      "operation_id": "op_902",
+      "runs": [
+        {
+          "decision": "split_operation",
+          "confidence_score": 0.95,
+          "reasoning": "\nÉTAPE 1 — DOCUMENT : Facture Darty récupérée (uuid-c2-f2b3). Total TTC : 2 500,50 €. Trois lignes : Grille-pain Tefal 120,00 € TTC / Aspirateur Dyson 490,00 € TTC / Four Smeg 1 890,50 € TTC.\n\nÉTAPE 2 — ANALYSE : Trois articles d'électroménager distincts. Chaque article doit être évalué individuellement selon le principe de la valeur unitaire. L'entreprise est LMNP non assujettie à la TVA, donc le seuil de 500 € s'applique sur le montant TTC.\n\nÉTAPE 3 — VÉRIFICATION DU SEUIL : Grille-pain Tefal = 120,00 € TTC < 500 € → charge. Aspirateur Dyson = 490,00 € TTC < 500 € → charge. Four Smeg = 1 890,50 € TTC >= 500 € et durée d'utilisation > 1 an → immobilisation (compte 2184, durée 5 ans).\n\nÉTAPE 4 — COHÉRENCE : La catégorie actuelle \"Électroménager\" (id:9, charge) est incorrecte pour la totalité du montant. Elle est valide pour les deux petits articles (610 €) mais ne convient pas pour le Four Smeg (1 890,50 €) qui doit être immobilisé au compte 2184. Facture mixte avérée.\n\nÉTAPE 5 — DÉCISION : split_operation avec 610,00 € en charge (catégorie 9 - Électroménager, compte 6063) et 1 890,50 € en immobilisation (catégorie 11 - Mobilier immobilisé / Électroménager immobilisé, compte 2184, durée d'amortissement 5 ans). Confiance élevée à 0.95 car les montants sont clairement distincts et les règles LMNP parfaitement applicables.\n"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_901",
+      "runs": [
+        {
+          "decision": "request_client_info",
+          "confidence_score": 0.62,
+          "reasoning": "\nÉTAPE 1 — DOCUMENT : Ticket récupéré pour op_901 (IKEA - Accessoires / déco, 800 € TTC). Les lignes de facture sont null : aucun détail article disponible.\n\nÉTAPE 2 — ANALYSE : Le libellé \"Accessoires / déco\" est générique et peut recouvrir des réalités très différentes : mobilier durable (table, lampadaire…), articles de décoration sans durée de vie > 1 an (bougie, cadre…), ou consommables. Le montant total est 800 € TTC.\n\nÉTAPE 3 — VÉRIFICATION DU SEUIL : Société LMNP non assujettie à la TVA → seuil appliqué sur le TTC. 800 € TTC > 500 € → le seuil est franchi globalement. Mais la règle s'applique PAR UNITÉ. Sans détail des lignes, impossible de savoir si un article unitaire atteint 500 €.\n\nÉTAPE 4 — COHÉRENCE : La catégorie actuelle \"Mobilier\" (charge, 6064) peut être incorrecte si un ou plusieurs articles unitaires ≥ 500 € TTC avec durée > 1 an (ils devraient être immobilisés en 2184). Elle peut aussi être correcte si tous les articles sont < 500 € l'unité. Enfin, certains articles de déco/consommables resteraient en charge même > 500 € (durée de vie ≤ 1 an).\n\nÉTAPE 5 — DÉCISION : En l'absence totale de détail des lignes et face à l'ambiguïté du libellé, il est impossible de trancher entre charge confirmée, immobilisation ou split. La confidence tombe à 0.62, en dessous du seuil de 0.7 → demande d'information client obligatoire.\n"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_903",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.62,
+          "reasoning": "1. DOCUMENT : Facture de 1 800 € TTC composée de 3 lignes : main-d'œuvre (400 €), pièces détachées (200 €), remplacement complet brûleur (1 200 €).\n\n2. ANALYSE : La facture est mixte. Les lignes main-d'œuvre et pièces détachées sont des charges d'entretien courant (< 500 € unitaire). Le remplacement complet du brûleur (1 200 € TTC) dépasse le seuil d'immobilisation de 500 € TTC applicable en LMNP non assujetti.\n\n3. VÉRIFICATION SEUIL : Brûleur = 1 200 € TTC >= 500 € TTC → seuil d'immobilisation franchi sur cet élément.\n\n4. COHÉRENCE : La catégorie actuelle 'Entretien et réparations' couvre correctement la main-d'œuvre et les pièces détachées, mais est potentiellement incorrecte pour le remplacement du brûleur si celui-ci prolonge la durée de vie du bien.\n\n5. DÉCISION : Conformément aux règles LMNP spécifiques, le remplacement complet d'un composant durable (brûleur) est ambiguë : s'il s'agit d'un remplacement à l'identique (panne, remise en état), il reste en charge (6152) ; s'il prolonge ou améliore la durée de vie de la chaudière (nouveau modèle plus performant, changement de technologie), il doit être immobilisé (2315). Ce doute impose un human_review. En cas de confirmation d'une nature mixte, un split_operation serait à effectuer : 600 € en charge (400 + 200) et 1 200 € en immobilisation (cat. 13 - compte 2315)."
+        }
+      ]
+    }
+  ]
+}

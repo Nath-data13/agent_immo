@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "run_id": "20260410_2338",
+    "company_id": "company_2",
+    "prompt_version": "v1.0",
+    "model": "claude-sonnet-4-6"
+  },
+  "results": [
+    {
+      "operation_id": "op_902",
+      "runs": [
+        {
+          "decision": "split_operation",
+          "confidence_score": 0.95,
+          "reasoning": "Étape 1 — DOCUMENT : Facture Darty, 3 lignes pour 2 500,50 € TTC : Grille-pain Tefal (120 € TTC), Aspirateur Dyson (490 € TTC), Four Smeg (1 890,50 € TTC). Étape 2 — ANALYSE : Trois articles d'électroménager distincts avec des montants unitaires très différents. Étape 3 — VÉRIFICATION DES SEUILS : Entreprise LMNP non assujettie à la TVA → seuil à 500 € TTC par unité. Grille-pain 120 € < 500 € → charge. Aspirateur 490 € < 500 € → charge (strictement inférieur au seuil). Four Smeg 1 890,50 € >= 500 € et durée d'utilisation > 1 an → immobilisation. Étape 4 — COHÉRENCE : La catégorie actuelle 'Électroménager' (charge, id:9) est incorrecte pour la totalité du montant car le Four Smeg doit être immobilisé. Facture mixte confirmée. Étape 5 — DÉCISION : split_operation. Montant en charge = 120 + 490 = 610 € (catégorie id:9, compte 6063). Montant immobilisé = 1 890,50 € (catégorie id:11 Mobilier/Électroménager immobilisé, compte 2184, durée d'amortissement 5 ans selon règles LMNP)."
+        }
+      ]
+    },
+    {
+      "operation_id": "op_901",
+      "runs": [
+        {
+          "decision": "request_client_info",
+          "confidence_score": 0.55,
+          "reasoning": "1. DOCUMENT : Le ticket retourné (uuid-c2-f1a2) ne contient aucune ligne de détail (invoice_lines: null). Le montant total TTC est 800 €.\n2. ANALYSE : Libellé \"IKEA - Accessoires / déco\" pour 800 € TTC, catégorie actuelle Mobilier en charge (6064). La société est LMNP non assujettie à la TVA : seuil d'immobilisation = 500 € TTC.\n3. VÉRIFICATION DU SEUIL : 800 € TTC >= 500 € → le seuil est franchi au niveau global. Cependant, le seuil s'applique par unité. Sans le détail des lignes, il est impossible de savoir si un ou plusieurs articles composent cette dépense, ni leur valeur unitaire respective.\n4. COHÉRENCE : La catégorie \"Mobilier en charge\" peut être correcte (articles décoratifs unitairement < 500 €) ou incorrecte (un seul meuble >= 500 € à immobiliser en 2184). Le terme \"accessoires / déco\" est trop ambigu pour trancher.\n5. DÉCISION : Sans les lignes du ticket, toute décision serait une hallucination. Il faut demander au client le détail des articles achetés et leur prix unitaire pour appliquer correctement la règle du seuil par unité."
+        }
+      ]
+    },
+    {
+      "operation_id": "op_903",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.62,
+          "reasoning": "\nÉTAPE 1 — DOCUMENT : Facture de 1 800 € TTC composée de 3 lignes : main-d'œuvre technicien (400 €), pièces détachées (200 €), remplacement complet brûleur (1 200 €).\n\nÉTAPE 2 — ANALYSE : La facture est mixte. Lignes 1 et 2 (600 € total) : charges d'entretien courant, montants unitaires < 500 € TTC → compte 6152, pas d'ambiguïté. Ligne 3 : remplacement complet brûleur à 1 200 € TTC, soit bien au-dessus du seuil de 500 € TTC applicable en LMNP non assujetti TVA.\n\nÉTAPE 3 — VÉRIFICATION DU SEUIL : 1 200 € TTC >= 500 € TTC → le seuil d'immobilisation est franchi pour le brûleur. La question est donc bien de nature qualitative (charge vs immo), pas quantitative.\n\nÉTAPE 4 — COHÉRENCE : La catégorie actuelle \"Entretien et réparations\" (id:8 / 6152) est potentiellement incorrecte pour la ligne brûleur si le remplacement prolonge la durée de vie de la chaudière. Mais elle serait correcte s'il s'agit d'un remplacement à l'identique. La règle LMNP spécifique impose de poser la question au client avant de trancher.\n\nÉTAPE 5 — DÉCISION : Selon les règles LMNP spécifiques, tout doute sur la nature d'un remplacement (identique vs amélioration) doit être escaladé en human_review. Le comptable devra interroger le client sur la nature du remplacement du brûleur afin de décider : si remplacement à l'identique → charge_confirmed (6152 pour les 1 800 €) ; si amélioration ou prolongation de durée de vie → split_operation (600 € en charge 6152 + 1 200 € en immobilisation 2315). Confidence 0.62 < 0.7 → human_review obligatoire.\n"
+        }
+      ]
+    }
+  ]
+}

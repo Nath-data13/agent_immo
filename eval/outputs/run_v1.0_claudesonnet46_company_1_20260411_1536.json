@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "run_id": "20260411_1536",
+    "company_id": "company_1",
+    "prompt_version": "v1.0",
+    "model": "claude-sonnet-4-6"
+  },
+  "results": [
+    {
+      "operation_id": "op_891",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.0,
+          "reasoning": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DF9cKe76YBH7uPQ9D'}"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_892",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.0,
+          "reasoning": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DFAMSEQUoHym1anrx'}"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_893",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.0,
+          "reasoning": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DFnZPoi13iD4tuirN'}"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_894",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.0,
+          "reasoning": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DFqnMrNj4cYwoH3AY'}"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_895",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.0,
+          "reasoning": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DGSk2GFi8UnV6VjZh'}"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_896",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.0,
+          "reasoning": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DGYChD6ns7Fk8gP78'}"
+        }
+      ]
+    }
+  ]
+}

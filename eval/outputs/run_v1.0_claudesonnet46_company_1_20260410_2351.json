@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "run_id": "20260410_2351",
+    "company_id": "company_1",
+    "prompt_version": "v1.0",
+    "model": "claude-sonnet-4-6"
+  },
+  "results": [
+    {
+      "operation_id": "op_892",
+      "runs": [
+        {
+          "decision": "charge_confirmed",
+          "confidence_score": 0.95,
+          "reasoning": "\n1. DOCUMENT : Le ticket retourne un montant TTC de 38,50 € sans détail de lignes (invoice_lines: null). Libellé : \"Amazon - Fournitures bureau\".\n\n2. ANALYSE : Il s'agit d'un achat Amazon de fournitures de bureau. Montant très faible, libellé explicite. L'absence de détail de ligne ne pose pas de problème au vu du montant.\n\n3. VÉRIFICATION DU SEUIL : Stratégie & Conseil SAS est assujettie à la TVA → seuil sur montant HT. Montant HT = 38,50 / 1,20 = 32,08 € HT. Ce montant est très largement inférieur au seuil de 500 € HT. Aucune immobilisation n'est possible.\n\n4. COHÉRENCE : La catégorie actuelle \"Fournitures de bureau\" (id 7, compte 6064) est parfaitement adaptée. Les fournitures de bureau sont des consommables qui restent en charge même si leur prix dépassait 500 €.\n\n5. DÉCISION : charge_confirmed avec une confiance de 0,95. Aucune reclassification ni demande d'information nécessaire.\n"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_891",
+      "runs": [
+        {
+          "decision": "split_operation",
+          "confidence_score": 0.95,
+          "reasoning": "\nÉTAPE 1 — DOCUMENT : Facture IKEA, 3 lignes : Chaise de bureau (140€ TTC), Bureau (500€ TTC), Armoire (600€ TTC). Total TTC = 1 240€.\n\nÉTAPE 2 — ANALYSE : Société SARL assujettie à la TVA à 20%. Le seuil d'immobilisation s'applique sur le montant HT. Calcul HT par ligne : Chaise = 116,67€ HT / Bureau = 416,67€ HT / Armoire = 500,00€ HT. Tous les biens ont une durée d'utilisation > 1 an (mobilier de bureau).\n\nÉTAPE 3 — VÉRIFICATION DES SEUILS : Chaise (116,67€ HT) < 500€ → charge. Bureau (416,67€ HT) < 500€ → charge. Armoire (500,00€ HT) >= 500€ (seuil exact atteint, règle >= donc immobilisation) → immobilisation compte 2184.\n\nÉTAPE 4 — COHÉRENCE : La catégorie actuelle \"Mobilier\" (charge, id=1) est partiellement incorrecte. L'armoire à 600€ TTC (500€ HT) doit être immobilisée. La chaise et le bureau restent en charge. La facture est mixte → split obligatoire.\n\nÉTAPE 5 — DÉCISION : split_operation. Part en charge = 640€ TTC (chaise 140€ + bureau 500€), part à immobiliser = 600€ TTC (armoire, soit 500€ HT en compte 2184, catégorie id=11 Mobilier immobilisé). Confidence = 0.95 — cas clair avec calculs HT vérifiés.\n"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_893",
+      "runs": [
+        {
+          "decision": "reclassification",
+          "confidence_score": 0.98,
+          "reasoning": "\nÉTAPE 1 — DOCUMENT : La facture comporte une unique ligne : MacBook Pro 14\" à 2 149,00 € TTC. Aucune ambiguïté sur la nature du bien.\n\nÉTAPE 2 — ANALYSE : Il s'agit d'un ordinateur portable Apple haut de gamme, bien corporel à usage professionnel durable. L'achat est réalisé auprès de l'Apple Store, cohérent avec le libellé bancaire.\n\nÉTAPE 3 — VÉRIFICATION DU SEUIL : Stratégie & Conseil SAS est assujettie à la TVA (taux 20%). Le seuil s'applique en HT. Montant HT = 2 149,00 / 1,20 = 1 790,83 € HT. Ce montant est très largement supérieur au seuil de 500 € HT. La durée d'utilisation d'un MacBook Pro est clairement supérieure à 1 an. Les deux critères d'immobilisation sont donc réunis.\n\nÉTAPE 4 — COHÉRENCE : La catégorie actuelle \"Matériel informatique\" (compte 6063, classe charge) est incorrecte. Ce bien doit être inscrit à l'actif en immobilisation corporelle. La catégorie correcte est \"Matériel informatique immobilisé\" (compte 2183, cat. id=12). Aucune exception ne s'applique : ce n'est pas un consommable, ni une réparation, ni un abonnement SaaS.\n\nÉTAPE 5 — DÉCISION : Reclassification de la catégorie 2 (charge 6063) vers la catégorie 12 (immobilisation 2183). Confiance maximale : cas limpide, facture univoque, seuil dépassé de façon évidente (×3,6). Risque fiscal réel si laissé en charge (réduction artificielle du bénéfice imposable IS).\n"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_894",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.0,
+          "reasoning": "ERREUR_TECHNIQUE : Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 30,000 input tokens per minute (org: b0201630-d10a-4ec6-9c9f-11218130ada5, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase.\"}, 'request_id': 'req_011CZvq7iSdKymYA3M7r3WWp'}"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_895",
+      "runs": [
+        {
+          "decision": "charge_confirmed",
+          "confidence_score": 0.98,
+          "reasoning": "1. DOCUMENT : Le ticket Amazon retourne un montant total TTC de 24,90 €, sans lignes de détail (ticket simple). Le libellé \"Ramette papier\" est explicite.\n\n2. ANALYSE : Il s'agit d'un achat de ramette de papier, consommable bureautique classique. Ce type de bien perd sa nature à l'utilisation (le papier est consommé), ce qui le classe d'emblée en charge, indépendamment de tout critère de montant.\n\n3. VÉRIFICATION DU SEUIL : La SARL est assujettie à la TVA, le seuil s'applique HT. Montant HT = 24,90 / 1,20 = 20,75 € HT. Ce montant est très largement inférieur au seuil de 500 € HT. Double condition non remplie : ni le seuil de montant, ni la durée d'utilisation > 1 an (consommable à usage immédiat).\n\n4. COHÉRENCE : La catégorie actuelle \"Fournitures de bureau\" (id: 7, compte 6064) est parfaitement adaptée à ce type de dépense. Aucune reclassification nécessaire.\n\n5. DÉCISION : charge_confirmed — La dépense est correctement catégorisée en fournitures de bureau. Aucune action requise."
+        }
+      ]
+    },
+    {
+      "operation_id": "op_896",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.0,
+          "reasoning": "ERREUR_TECHNIQUE : Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 30,000 input tokens per minute (org: b0201630-d10a-4ec6-9c9f-11218130ada5, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase.\"}, 'request_id': 'req_011CZvq9BkE2YMAgGqzgJUWw'}"
+        }
+      ]
+    }
+  ]
+}

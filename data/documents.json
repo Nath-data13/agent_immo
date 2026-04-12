@@ -1,0 +1,97 @@
+[
+  {
+    "file_uuid": "uuid-c1-f1a2",
+    "operation_id": "op_891",
+    "company_id": "company_1",
+    "type": "facture",
+    "montant_total_ttc": 1240.00,
+    "invoice_lines": [
+      { "designation": "Chaise de bureau", "montant_ttc": 140.00 },
+      { "designation": "Bureau", "montant_ttc": 500.00 },
+      { "designation": "Armoire", "montant_ttc": 600.00 }
+    ]
+  },
+  {
+    "file_uuid": "uuid-c1-f2b3",
+    "operation_id": "op_892",
+    "company_id": "company_1",
+    "type": "ticket",
+    "montant_total_ttc": 38.50,
+    "invoice_lines": null
+  },
+  {
+    "file_uuid": "uuid-c1-f3c4",
+    "operation_id": "op_893",
+    "company_id": "company_1",
+    "type": "facture",
+    "montant_total_ttc": 2149.00,
+    "invoice_lines": [
+      { "designation": "MacBook Pro 14\"", "montant_ttc": 2149.00 }
+    ]
+  },
+  {
+    "file_uuid": "uuid-c1-f4d5",
+    "operation_id": "op_894",
+    "company_id": "company_1",
+    "type": "facture",
+    "montant_total_ttc": 3800.00,
+    "invoice_lines": [
+      { "designation": "Miroir", "montant_ttc": 200.00 },
+      { "designation": "Cadre divers", "montant_ttc": 250.00 },
+      { "designation": "Chaise client", "montant_ttc": 600.00, "quantite": 4, "montant_ttc_unitaire": 150.00 },
+      { "designation": "Armoire de rangement d'angle", "montant_ttc": 2400.00 },
+      { "designation": "Table basse", "montant_ttc": 350.00 }
+    ]
+  },
+  {
+    "file_uuid": "uuid-c1-f5e6",
+    "operation_id": "op_895",
+    "company_id": "company_1",
+    "type": "ticket",
+    "montant_total_ttc": 24.90,
+    "invoice_lines": null
+  },
+  {
+    "file_uuid": "uuid-c1-f6f7",
+    "operation_id": "op_896",
+    "company_id": "company_1",
+    "type": "facture",
+    "montant_total_ttc": 4500.00,
+    "invoice_lines": [
+      { "designation": "Analyse et conception", "montant_ttc": 900.00 },
+      { "designation": "Développement outil de reporting interne", "montant_ttc": 3600.00 }
+    ]
+  },
+  {
+    "file_uuid": "uuid-c2-f1a2",
+    "operation_id": "op_901",
+    "company_id": "company_2",
+    "type": "ticket",
+    "montant_total_ttc": 800.00,
+    "invoice_lines": null
+  },
+  {
+    "file_uuid": "uuid-c2-f2b3",
+    "operation_id": "op_902",
+    "company_id": "company_2",
+    "type": "facture",
+    "montant_total_ttc": 2500.50,
+    "invoice_lines": [
+      { "designation": "Grille-pain Tefal", "montant_ttc": 120.00 },
+      { "designation": "Aspirateur Dyson", "montant_ttc": 490.00 },
+      { "designation": "Four Smeg", "montant_ttc": 1890.50 }
+    ]
+  },
+  {
+    "file_uuid": "uuid-c2-f4d5",
+    "operation_id": "op_903",
+    "company_id": "company_2",
+    "type": "facture",
+    "montant_total_ttc": 1800.00,
+    "invoice_lines": [
+      { "designation": "Main-d'œuvre technicien", "montant_ttc": 400.00 },
+      { "designation": "Pièces détachées", "montant_ttc": 200.00 },
+      { "designation": "Remplacement complet brûleur", "montant_ttc": 1200.00 }
+    ]
+  }
+]

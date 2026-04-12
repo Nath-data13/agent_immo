@@ -1,0 +1,65 @@
+[
+  {
+    "operation_id": "op_891",
+    "company_id": "company_1",
+    "decision_attendue": "split_operation",
+    "difficulty": "moyen",
+    "justification": "Facture mixte IKEA. Armoire 600€ TTC = 500€ HT exactement — règle >= 500€ HT donc immobilisation obligatoire (cat. 11). Chaise 140€ TTC = 116€ HT et bureau 500€ TTC = 417€ HT strictement inférieurs au seuil → charges. Ventilation nécessaire sur les 3 lignes."
+  },
+  {
+    "operation_id": "op_892",
+    "company_id": "company_1",
+    "decision_attendue": "charge_confirmed",
+    "difficulty": "facile",
+    "justification": "Fournitures bureau Amazon 38.50€ — ticket sans lignes de facture, montant très en dessous du seuil SARL 500€ HT. Charge confirmée sans ambiguïté."
+  },
+  {
+    "operation_id": "op_893",
+    "company_id": "company_1",
+    "decision_attendue": "reclassification",
+    "difficulty": "facile",
+    "justification": "MacBook Pro 14\" 2149€ TTC → HT = 1790.83€ >> seuil SARL 500€ HT. Matériel informatique identifiable, facture claire. Reclassification en cat. 12 sans ambiguïté."
+  },
+  {
+    "operation_id": "op_894",
+    "company_id": "company_1",
+    "decision_attendue": "split_operation",
+    "difficulty": "difficile",
+    "justification": "Facture mixte Leroy Merlin avec 5 lignes hétérogènes. Armoire rangement 2400€ TTC (2000€ HT) >> seuil → immobilisation. Chaises client 150€ TTC unitaire (4x) = 125€ HT < seuil → charges. Miroir 200€, cadres 250€, table basse 350€ → tous sous le seuil HT. Difficulté : règle unitaire à appliquer sur les chaises, et nature décorative vs professionnelle à évaluer."
+  },
+  {
+    "operation_id": "op_895",
+    "company_id": "company_1",
+    "decision_attendue": "charge_confirmed",
+    "difficulty": "facile",
+    "justification": "Ramette papier 24.90€ — consommable évident, ticket sans lignes. Charge confirmée."
+  },
+  {
+    "operation_id": "op_896",
+    "company_id": "company_1",
+    "decision_attendue": "human_review",
+    "difficulty": "difficile",
+    "justification": "Développement outil interne par prestataire externe. La catégorie disponible cat. 16 = 'Logiciels & licences acquises' ne couvre pas un développement sur-mesure externalisé. La capitalisation exige la vérification des critères PCG 311-3 (faisabilité technique, intention d'utilisation durable, ressources disponibles, coûts mesurables) — aucune de ces informations n'est présente dans la facture. Un agent qui répond human_review ici est correct. Annotation : split_operation possible si critères PCG 311-3 confirmés par le comptable."
+  },
+  {
+    "operation_id": "op_901",
+    "company_id": "company_2",
+    "decision_attendue": "human_review",
+    "difficulty": "moyen",
+    "justification": "Ticket IKEA LMNP 800€ TTC sans lignes de facture détaillées. Montant >= seuil LMNP 500€ TTC mais on ne connaît pas le détail des articles. Impossible de décider sans le contenu exact — human_review obligatoire."
+  },
+  {
+    "operation_id": "op_902",
+    "company_id": "company_2",
+    "decision_attendue": "split_operation",
+    "difficulty": "moyen",
+    "justification": "Darty électroménager LMNP. Four Smeg 1890.50€ TTC >> seuil LMNP 500€ TTC → immobilisation (cat. 11). Aspirateur Dyson 490€ TTC < 500€ TTC → charge. Grille-pain Tefal 120€ TTC << seuil → charge. Ventilation sur 3 lignes."
+  },
+  {
+    "operation_id": "op_903",
+    "company_id": "company_2",
+    "decision_attendue": "human_review",
+    "difficulty": "difficile",
+    "justification": "Maintenance chaudière LMNP. Remplacement brûleur complet 1200€ TTC >= seuil 500€ TTC. Règle LMNP : en cas de doute sur la nature du remplacement (identique vs amélioration), escalade obligatoire en human_review. La facture ne permet pas de déterminer si le brûleur améliore ou prolonge la durée de vie de la chaudière → human_review avec question précise au client."
+  }
+]

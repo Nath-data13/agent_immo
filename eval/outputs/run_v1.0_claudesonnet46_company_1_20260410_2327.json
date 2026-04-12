@@ -1,0 +1,70 @@
+{
+  "metadata": {
+    "run_id": "20260410_2327",
+    "company_id": "company_1",
+    "prompt_version": "v1.0",
+    "model": "claude-sonnet-4-6"
+  },
+  "results": [
+    {
+      "operation_id": "op_892",
+      "runs": [
+        {
+          "decision": "charge_confirmed",
+          "confidence_score": 0.97,
+          "reasoning": "1. DOCUMENT : Le ticket Amazon retourne un montant TTC de 38,50 €, sans détail de lignes de facture. Le libellé de l'opération mentionne explicitement \"Fournitures bureau\". 2. ANALYSE : Il s'agit d'un achat de fournitures de bureau sur Amazon, nature consommable par définition. 3. VÉRIFICATION DU SEUIL : Stratégie & Conseil SAS est assujettie à la TVA à 20%. Montant HT = 38,50 / 1,20 = 32,08 € HT. Ce montant est très largement inférieur au seuil d'immobilisation de 500 € HT. 4. COHÉRENCE : La catégorie actuelle \"Fournitures de bureau\" (id: 7, compte 6064, classe charge) est parfaitement adaptée : les fournitures de bureau sont des consommables, ce qui constitue une exception explicite aux règles d'immobilisation, même au-delà de 500 €. 5. DÉCISION : Charge confirmée — aucune action corrective nécessaire. Confidence très élevée (0.97) car le montant est sans ambiguïté et la nature de la dépense est claire."
+        }
+      ]
+    },
+    {
+      "operation_id": "op_891",
+      "runs": [
+        {
+          "decision": "split_operation",
+          "confidence_score": 0.95,
+          "reasoning": "\nÉTAPE 1 — DOCUMENT : Facture IKEA récupérée avec succès. Total TTC 1 240 €, composée de 3 lignes : Chaise de bureau (140 € TTC), Bureau (500 € TTC), Armoire (600 € TTC).\n\nÉTAPE 2 — ANALYSE : Il s'agit d'une facture mixte de mobilier de bureau. Chaque ligne doit être analysée individuellement selon la règle du seuil par unité.\n\nÉTAPE 3 — VÉRIFICATION DES SEUILS : La société est une SARL assujettie à la TVA (taux 20%) → seuil appliqué en HT.\n- Chaise de bureau : 140 € TTC / 1,20 = 116,67 € HT → inférieur à 500 € HT → CHARGE\n- Bureau : 500 € TTC / 1,20 = 416,67 € HT → inférieur à 500 € HT → CHARGE\n- Armoire : 600 € TTC / 1,20 = 500,00 € HT → exactement égal à 500 € HT (seuil >= 500 € atteint), durée > 1 an → IMMOBILISATION (compte 2184)\n\nÉTAPE 4 — COHÉRENCE : La catégorie actuelle \"Mobilier\" (charge, compte 6064) est incorrecte pour l'ensemble de l'opération. L'armoire doit être immobilisée au compte 2184. Les deux autres éléments restent en charge (compte 6064). Un split est nécessaire.\n\nÉTAPE 5 — DÉCISION : split_operation avec 640 € TTC en charge (chaise 140 € + bureau 500 €) et 600 € TTC en immobilisation (armoire, catégorie ID 11, compte 2184). Confiance élevée : cas standard bien documenté par les règles SARL.\n"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_893",
+      "runs": [
+        {
+          "decision": "reclassification",
+          "confidence_score": 0.97,
+          "reasoning": "\nÉTAPE 1 — DOCUMENT : La facture (uuid-c1-f3c4) comporte une seule ligne : MacBook Pro 14\" pour 2 149,00 € TTC. Aucune ambiguïté sur la nature du bien.\n\nÉTAPE 2 — ANALYSE : Il s'agit d'un ordinateur portable Apple haut de gamme, bien corporel à usage professionnel durable. Montant HT = 2 149,00 / 1,20 = 1 790,83 € HT. Une seule unité.\n\nÉTAPE 3 — VÉRIFICATION DU SEUIL : Stratégie & Conseil SAS est une SARL assujettie à la TVA, le seuil s'applique HT. Montant unitaire HT = 1 790,83 € >> seuil de 500 € HT. La durée d'utilisation d'un MacBook Pro est structurellement supérieure à 1 an. Les deux critères d'immobilisation sont remplis.\n\nÉTAPE 4 — COHÉRENCE : La catégorie actuelle \"Matériel informatique\" (ID 2, compte 6063) est une catégorie de charge. Elle est incorrecte : ce bien doit être inscrit à l'actif en tant qu'immobilisation corporelle. La catégorie correcte est \"Matériel informatique immobilisé\" (ID 12, compte PCG 2183).\n\nÉTAPE 5 — DÉCISION : Reclassification en immobilisation, catégorie ID 12, compte 2183. Confiance 0.97, bien au-dessus du seuil automatique de 0.80. Passer ce bien en charge aurait artificiellement réduit le résultat imposable, exposant la SARL à un risque de redressement fiscal.\n"
+        }
+      ]
+    },
+    {
+      "operation_id": "op_895",
+      "runs": [
+        {
+          "decision": "charge_confirmed",
+          "confidence_score": 0.99,
+          "reasoning": "1. DOCUMENT : Ticket Amazon d'un montant total TTC de 24,90 €, sans détail de lignes (ticket simple). Le libellé \"Ramette papier\" est explicite.\n\n2. ANALYSE : Il s'agit d'un achat de ramette de papier, consommable de bureau classique. Montant HT = 24,90 / 1,20 = 20,75 € HT.\n\n3. VÉRIFICATION SEUIL : 20,75 € HT << 500 € HT. Le seuil d'immobilisation n'est pas atteint. Par ailleurs, le papier est un consommable par nature (perd sa substance à l'usage) et entre explicitement dans les exceptions \"restent toujours en charge\".\n\n4. COHÉRENCE : La catégorie \"Fournitures de bureau\" (id: 7, compte 6064) est exactement la bonne pour ce type d'achat. Aucune correction nécessaire.\n\n5. DÉCISION : charge_confirmed avec un niveau de confiance maximal. Double critère rempli : montant largement sous le seuil ET nature consommable incompatible avec toute immobilisation."
+        }
+      ]
+    },
+    {
+      "operation_id": "op_894",
+      "runs": [
+        {
+          "decision": "split_operation",
+          "confidence_score": 0.95,
+          "reasoning": "ÉTAPE 1 - DOCUMENT : Facture Leroy Merlin de 3 800 € TTC comprenant 5 lignes : Miroir (200€ TTC), Cadre divers (250€ TTC), 4 Chaises client (600€ TTC, 150€/unité), Armoire de rangement d'angle (2 400€ TTC), Table basse (350€ TTC).\n\nÉTAPE 2 - ANALYSE : La facture contient des biens de nature différente (mobilier). La société est assujettie à la TVA, le seuil de 500€ s'applique sur les montants HT (divisés par 1,20).\n\nÉTAPE 3 - VÉRIFICATION DES SEUILS PAR UNITÉ : Miroir 166,67€ HT < 500€ → charge. Cadre divers 208,33€ HT < 500€ → charge. Chaises client 150€ HT/unité < 500€ → charge (règle du seuil unitaire). Armoire d'angle 2 000€ HT >= 500€ + durée > 1 an → immobilisation. Table basse 291,67€ HT < 500€ → charge.\n\nÉTAPE 4 - COHÉRENCE : La catégorie actuelle 'Aménagement du local' (compte 6135) n'est pas adaptée. L'armoire est du mobilier de bureau → compte 2184 (Mobilier immobilisé, id 11). La facture est mixte : part charge 1 166,67€ HT, part immobilisation 2 000€ HT.\n\nÉTAPE 5 - DÉCISION : split_operation. Part charge = (200+250+600+350)/1,20 = 1 166,67€ HT. Part immo = 2 400/1,20 = 2 000€ HT. Catégorie immobilisation : Mobilier immobilisé (id 11, compte 2184). Confiance élevée 0.95 >= seuil automatique 0.80."
+        }
+      ]
+    },
+    {
+      "operation_id": "op_896",
+      "runs": [
+        {
+          "decision": "human_review",
+          "confidence_score": 0.95,
+          "reasoning": "\nÉTAPE 1 — DOCUMENT : Facture récupérée avec succès. Deux lignes : (1) \"Analyse et conception\" 900 € TTC / 750 € HT, (2) \"Développement outil de reporting interne\" 3 600 € TTC / 3 000 € HT. Total : 4 500 € TTC / 3 750 € HT.\n\nÉTAPE 2 — ANALYSE : Il s'agit d'un développement informatique sur-mesure réalisé par un prestataire externe, destiné à un outil interne de reporting. La facture mélange une phase amont (analyse/conception) et une phase de développement livré.\n\nÉTAPE 3 — SEUIL : Entreprise assujettie TVA, seuil 500 € HT. Les deux lignes dépassent largement ce seuil (750 € HT et 3 000 € HT). Le critère financier est rempli pour une immobilisation potentielle.\n\nÉTAPE 4 — COHÉRENCE : La catégorie actuelle \"Logiciels & Internet\" (charge, 6226) est partiellement correcte pour la ligne analyse/conception, mais insuffisante pour la ligne développement qui pourrait relever du compte 2053. Cependant, la règle PCG 311-3 s'applique : faisabilité technique, intention d'utilisation durable, ressources disponibles et coûts mesurables ne sont pas vérifiables sur facture seule.\n\nÉTAPE 5 — DÉCISION : Conformément à la règle \"Développement logiciel externalisé\", un split est possible mais conditionné à la confirmation des critères PCG 311-3 par le comptable. La ligne \"Analyse et conception\" (750 € HT) doit rester en charge (6226). La ligne \"Développement outil de reporting interne\" (3 000 € HT) est potentiellement immobilisable en 2053 si les critères sont confirmés. → human_review obligatoire.\n"
+        }
+      ]
+    }
+  ]
+}

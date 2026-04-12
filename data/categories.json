@@ -1,0 +1,16 @@
+[
+  { "id": 1,  "wording": "Mobilier",                                    "compte_pcg": "6064", "classe": "charge",        "immo_equivalente_id": 11 },
+  { "id": 11, "wording": "Mobilier immobilisé",                         "compte_pcg": "2184", "classe": "immobilisation", "immo_equivalente_id": null },
+  { "id": 2,  "wording": "Matériel informatique",                       "compte_pcg": "6063", "classe": "charge",        "immo_equivalente_id": 12 },
+  { "id": 12, "wording": "Matériel informatique immobilisé",            "compte_pcg": "2183", "classe": "immobilisation", "immo_equivalente_id": null },
+  { "id": 3,  "wording": "Aménagement du local",                        "compte_pcg": "6135", "classe": "charge",        "immo_equivalente_id": 13 },
+  { "id": 13, "wording": "Aménagement du local immobilisé",             "compte_pcg": "2315", "classe": "immobilisation", "immo_equivalente_id": null },
+  { "id": 4,  "wording": "Immobilisation en cours",                     "compte_pcg": "2313", "classe": "immobilisation", "immo_equivalente_id": null },
+  { "id": 5,  "wording": "Outillage et matériel professionnel",         "compte_pcg": "6061", "classe": "charge",        "immo_equivalente_id": 15 },
+  { "id": 15, "wording": "Outillage et matériel professionnel immobilisé","compte_pcg": "2154","classe": "immobilisation", "immo_equivalente_id": null },
+  { "id": 6,  "wording": "Logiciels & Internet",                        "compte_pcg": "6226", "classe": "charge",        "immo_equivalente_id": 16 },
+  { "id": 16, "wording": "Logiciels & licences acquises",               "compte_pcg": "2053", "classe": "immobilisation", "immo_equivalente_id": null },
+  { "id": 7,  "wording": "Fournitures de bureau",                       "compte_pcg": "6064", "classe": "charge",        "immo_equivalente_id": null },
+  { "id": 8,  "wording": "Entretien et réparations",                    "compte_pcg": "6152", "classe": "charge",        "immo_equivalente_id": null },
+  { "id": 9,  "wording": "Électroménager",                              "compte_pcg": "6063", "classe": "charge",        "immo_equivalente_id": 11 }
+]

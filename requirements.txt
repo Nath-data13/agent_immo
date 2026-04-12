@@ -1,0 +1,8 @@
+anthropic
+python-dotenv
+psycopg2-binary
+pyyaml
+pandas
+matplotlib
+seaborn
+pytest

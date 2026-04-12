@@ -1,0 +1,347 @@
+[
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "Le justificatif est un ticket de caisse IKEA sans détail des lignes articles (invoice_lines: null). Le montant global est de 800 € TTC, ce qui dépasse le seuil d'immobilisation LMNP (500 € TTC), mais sans ventilation unitaire il est impossible de déterminer si les articles sont individuellement >= 500 € (immobilisation) ou < 500 € (charge). Une revue manuelle du ticket ou une demande de détail auprès du client est nécessaire."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "Ticket IKEA de 800€ TTC (> seuil 500€ TTC LMNP) sans détail des lignes d'articles. Le libellé \"Accessoires / déco\" est flou et peut regrouper plusieurs petits articles unitaires sous le seuil. Impossible de confirmer si la règle unitaire est respectée. Vérification humaine nécessaire avant toute décision de reclassification."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "Ticket IKEA de 800€ TTC (libellé : \"Accessoires / déco\") sans lignes de détail. Le montant global dépasse le seuil LMNP de 500€ TTC, mais la règle s'applique par unité. Sans le détail des articles, il est impossible de déterminer si un ou plusieurs biens dépassent individuellement 500€ TTC et doivent être immobilisés. Revue manuelle du ticket requise."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "Ticket IKEA de 800€ TTC (libellé : \"Accessoires / déco\") sans lignes de détail disponibles. Le montant global dépasse le seuil d'immobilisation de 500€ TTC applicable en LMNP, mais l'absence de détail par article rend impossible l'application de la règle unitaire. Le terme \"accessoires/déco\" suggère potentiellement plusieurs petits articles passant sous le seuil. Revue humaine nécessaire pour déterminer s'il faut reclassifier tout ou partie en immobilisation (compte 2184 - Mobilier immobilisé) ou confirmer en charge."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "Ticket IKEA de 800 € TTC sans détail de lignes (invoice_lines = null). Le libellé \"Accessoires / déco\" est trop flou pour appliquer la règle unitaire : impossible de déterminer si les articles sont des biens unitaires ≥ 500 € TTC (à immobiliser en 2184) ou un ensemble de petits articles (à laisser en charge 6064). Révision humaine requise ou demande de facture détaillée au client."
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_893",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 30,000 input tokens per minute (org: b0201630-d10a-4ec6-9c9f-11218130ada5, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase.\"}, 'request_id': 'req_011CZvnczi8WYjmcrA3xPMW9'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_895",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 30,000 input tokens per minute (org: b0201630-d10a-4ec6-9c9f-11218130ada5, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase.\"}, 'request_id': 'req_011CZvnd1NKm9zPRaZB4Cb6i'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_891",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 30,000 input tokens per minute (org: b0201630-d10a-4ec6-9c9f-11218130ada5, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase.\"}, 'request_id': 'req_011CZvnd1vJpo3g21tX148XN'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "Développement sur commande par prestataire externe (outil de reporting interne) — critères PCG 311-3 non vérifiables sur facture seule. Split possible si critères confirmés par le comptable : 750 € HT (analyse/conception) → charge compte 6226 / 3 000 € HT (développement livré) → immobilisation compte 2053. Validation humaine requise avant toute capitalisation."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "Ticket incomplet (invoice_lines: null) et libellé ambigu \"Accessoires / déco\" chez IKEA pour 800 € TTC. Impossible de déterminer les prix unitaires des articles sans le détail de la facture. En LMNP, l'enjeu est critique : si un article dépasse 500 € TTC par unité, il doit être immobilisé en 2184 plutôt que passé en charge. Action requise : demander au client le ticket IKEA détaillé listant chaque article avec son prix unitaire afin de vérifier le seuil d'immobilisation article par article et, si nécessaire, de réaliser un split_operation entre charge (articles < 500 €) et immobilisation (articles >= 500 €)."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "Facture mixte avec un \"remplacement complet brûleur\" à 1 200 € TTC. Ce libellé est ambigu selon les règles LMNP : s'agit-il d'un remplacement à l'identique (→ charge 6152, catégorie 8 confirmée) ou d'un remplacement prolongeant significativement la durée de vie de la chaudière (→ split : 600 € en charge + 1 200 € immobilisés en compte 2315) ? Question précise à poser au client : \"Le brûleur remplacé est-il de même modèle/performance que l'ancien, ou s'agit-il d'un modèle supérieur prolongeant la durée de vie de votre chaudière ?\""
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "\nDéveloppement sur-mesure par prestataire externe : split possible mais conditionné aux critères PCG 311-3.\n\nDécomposition de la facture :\n- Ligne 1 \"Analyse et conception\" : 900 € TTC / 750 € HT → charge (compte 6226), phase amont non capitalisable\n- Ligne 2 \"Développement outil de reporting interne\" : 3 600 € TTC / 3 000 € HT → immobilisable en compte 2053 SI les critères PCG 311-3 sont confirmés (faisabilité technique démontrée, intention d'utilisation durable > 1 an, ressources disponibles, coûts identifiables et mesurables)\n\nAction recommandée au comptable : confirmer les critères PCG 311-3 avec le client, puis procéder au split : 750 € HT en charge 6226 / 3 000 € HT en immobilisation 2053.\n"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "Facture mixte avec ambiguïté sur la nature du remplacement du brûleur (1 200 € TTC). Les règles LMNP imposent de distinguer remplacement à l'identique (charge 6152) vs amélioration/prolongation de durée de vie (immobilisation 2315, compte 13). La facture ne précise pas si le brûleur remplacé est identique à l'ancien modèle ou s'il s'agit d'un composant plus récent/performant. Question à poser au client : \"Le brûleur remplacé est-il un modèle identique à l'ancien, ou s'agit-il d'un modèle différent (plus récent, plus performant) qui améliore ou prolonge la durée de vie de votre chaudière ?\" Si identique → 1 200 € restent en charge (6152). Si amélioration → split_operation : 600 € en charge (main-d'œuvre 400 € + pièces 200 €) et 1 200 € en immobilisation (2315)."
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "Développement informatique sur commande par prestataire externe (3 750 € HT total). La facture comporte deux phases : (1) Analyse/conception 750 € HT → charge 6226, (2) Développement outil de reporting interne 3 000 € HT → immobilisation possible en 2053. Split possible si les critères PCG 311-3 sont confirmés par le comptable (faisabilité technique, intention d'utilisation durable, ressources disponibles, coûts mesurables). Ces critères ne sont pas vérifiables sur la facture seule."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 30,000 input tokens per minute (org: b0201630-d10a-4ec6-9c9f-11218130ada5, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase.\"}, 'request_id': 'req_011CZvoof7qFGSAkCjjSYLPu'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "Facture mixte avec un « remplacement complet brûleur » à 1 200 € TTC dépassant le seuil d'immobilisation (500 € TTC). Il est impossible de déterminer sur la seule facture si ce remplacement est à l'identique (→ charge 6152, cat. 8) ou s'il améliore/prolonge significativement la durée de vie de la chaudière (→ immobilisation 2315, cat. 13). Question à poser au client : « Le brûleur a-t-il été remplacé par un modèle strictement identique (même référence, même puissance), ou par un modèle de génération supérieure améliorant les performances ou la durée de vie de la chaudière ? » Si remplacement identique : tout reste en charge (cat. 8, 1 800 €). Si amélioration : split à prévoir — 600 € en charge (main-d'œuvre + pièces) et 1 200 € en immobilisation (cat. 13, compte 2315)."
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "Développement sur commande par prestataire externe : les critères de capitalisation PCG 311-3 (faisabilité technique, intention d'utilisation durable, ressources disponibles, coûts identifiables et mesurables) ne sont pas vérifiables sur la facture seule. Un split est possible si ces critères sont confirmés par le comptable : 750 € HT en charge (6226 — phase analyse/conception) + 3 000 € HT en immobilisation (2053 — phase développement outil reporting). Validation humaine requise avant toute capitalisation."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "Facture mixte avec ambiguïté LMNP sur la ligne \"Remplacement complet brûleur\" (1 200 € TTC, >= seuil 500 € TTC). Selon les règles LMNP spécifiques, il est impossible de trancher sur la seule facture entre : (A) remplacement à l'identique → charge 6152 pour les 1 800 € ; (B) remplacement améliorant/prolongeant la durée de vie → split_operation avec 600 € en charge 6152 (main-d'œuvre + pièces) et 1 200 € en immobilisation 2315. Question à poser au client : \"Le brûleur remplacé est-il identique au modèle d'origine, ou s'agit-il d'un modèle plus récent/performant qui améliore ou prolonge la durée de vie de votre chaudière ?\""
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "Développement logiciel sur-mesure par prestataire externe : la facture contient deux phases distinctes — (1) Analyse et conception 750 € HT → charge 6226, (2) Développement outil de reporting interne 3 000 € HT → immobilisation 2053 possible. Un split est probable mais la capitalisation de la phase développement exige la vérification des critères PCG 311-3 (faisabilité technique, intention d'utilisation durable, ressources disponibles, coûts mesurables) non vérifiables sur facture seule. Split possible si critères PCG 311-3 confirmés par le comptable : 750 € HT en charge (cat. 6) + 3 000 € HT en immo (cat. 16 / compte 2053)."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "\nLa facture contient une ligne \"Remplacement complet brûleur\" à 1 200 € TTC, supérieure au seuil d'immobilisation de 500 € TTC. Selon les règles LMNP, la nature du remplacement doit être qualifiée avant toute décision :\n— Si le brûleur est remplacé à l'identique (même modèle, remise en état simple) → charge en totalité, catégorie 8 (6152) confirmée.\n— Si le brûleur est d'une nouvelle génération (meilleur rendement, prolongement de durée de vie de la chaudière) → split nécessaire : 600 € en charge (MO 400 € + pièces 200 €) et 1 200 € en immobilisation compte 2315 (cat. 13).\nQuestion à poser au client : \"Le brûleur remplacé est-il identique à l'ancien (même modèle, même performances), ou s'agit-il d'un modèle amélioré offrant un meilleur rendement ou une durée de vie plus longue pour votre chaudière ?\"\n"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "Développement sur commande par prestataire externe — Règle PCG 311-3 applicable. La facture comporte deux lignes : (1) \"Analyse et conception\" à 750 € HT et (2) \"Développement outil de reporting interne\" à 3 000 € HT. Un split est possible : la ligne 1 (phase amont) resterait en charge (6226), la ligne 2 pourrait être immobilisée en 2053 si les critères PCG 311-3 sont confirmés (faisabilité technique démontrée, intention d'utilisation durable, ressources disponibles, coûts identifiables et mesurables). Ces critères ne sont pas vérifiables sur la seule facture. Le comptable doit confirmer avant toute capitalisation."
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "\nDéveloppement sur commande par prestataire externe — facture mixte avec deux phases distinctes :\n- Ligne 1 « Analyse et conception » (750 € HT) → charge 6226, sans ambiguïté.\n- Ligne 2 « Développement outil de reporting interne » (3 000 € HT) → immobilisation possible au compte 2053, mais uniquement si les critères PCG 311-3 sont confirmés (faisabilité technique démontrée, intention d'utilisation durable, ressources disponibles, coûts identifiables et mesurables).\nCes critères ne sont pas vérifiables sur la facture seule. Split possible si critères PCG 311-3 confirmés par le comptable : montant_charge = 750 € HT (6226), montant_immo = 3 000 € HT (2053).\n"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_894",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 30,000 input tokens per minute (org: b0201630-d10a-4ec6-9c9f-11218130ada5, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase.\"}, 'request_id': 'req_011CZvq7iSdKymYA3M7r3WWp'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 30,000 input tokens per minute (org: b0201630-d10a-4ec6-9c9f-11218130ada5, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase.\"}, 'request_id': 'req_011CZvq9BkE2YMAgGqzgJUWw'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_895",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 429 - {'type': 'error', 'error': {'type': 'rate_limit_error', 'message': \"This request would exceed your organization's rate limit of 30,000 input tokens per minute (org: b0201630-d10a-4ec6-9c9f-11218130ada5, model: claude-sonnet-4-6). For details, refer to: https://docs.claude.com/en/api/rate-limits. You can see the response headers for current usage. Please reduce the prompt length or the maximum tokens requested, or try again later. You may also contact sales at https://claude.com/contact-sales to discuss your options for a rate limit increase.\"}, 'request_id': 'req_011CZvqKou8ZtDnKdVstSXXV'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "Développement sur commande par prestataire externe : la capitalisation de la phase développement (3 600 € TTC / 3 000 € HT → compte 2053) exige la vérification des critères PCG 311-3, non vérifiables sur facture seule. Split recommandé : (1) Analyse et conception 900 € TTC → charge 6226 (toujours en charge), (2) Développement outil de reporting interne 3 600 € TTC → immo 2053 possible si critères PCG 311-3 confirmés par le comptable (faisabilité technique, intention d'utilisation durable, ressources disponibles, coûts mesurables et identifiables)."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "Remplacement complet du brûleur de chaudière (1 200 € TTC) : nature ambiguë entre remplacement à l'identique (charge, compte 6152) et remplacement amélioratif/prolongeant la durée de vie (immobilisation, compte 2315). Question à poser au client : \"Le remplacement du brûleur correspond-il à un remplacement à l'identique suite à une panne (même technologie, même capacité), ou s'agit-il d'un nouveau modèle plus performant ou prolongeant significativement la durée de vie de la chaudière ?\" — Si remplacement à l'identique → charge confirmée (tout en 6152). Si amélioration → split operation : 600 € en charge (main-d'œuvre + pièces) et 1 200 € en immobilisation (compte 2315, cat. 13)."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "Ticket sans lignes de détail (invoice_lines: null) pour un achat IKEA \"Accessoires / déco\" de 800 € TTC. La règle d'immobilisation s'applique par unité (seuil 500 € TTC en LMNP). Sans le détail article par article, il est impossible de déterminer si certains éléments (meubles, luminaires durables…) doivent être immobilisés en compte 2184 ou si tous les articles restent en charge. Action requise : demander au client le ticket caisse détaillé ou la facture IKEA avec les montants unitaires, afin de vérifier la règle de seuil par article et d'identifier un éventuel split_operation."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "Facture mixte avec remplacement complet de brûleur (1 200 € TTC ≥ seuil 500 €). La nature du remplacement est ambiguë : impossible de déterminer sur la seule facture si le nouveau brûleur est identique à l'ancien (→ charge 6152 intégrale) ou s'il s'agit d'un modèle amélioré prolongeant la durée de vie de la chaudière (→ split : 600 € en charge + 1 200 € en immobilisation 2315). Question à poser au client : \"Le brûleur remplacé est-il un modèle identique à l'ancien, ou s'agit-il d'un modèle plus récent/performant qui améliore ou prolonge la durée de vie de votre chaudière ?\""
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "Facture mixte avec ambiguïté sur le \"remplacement complet brûleur\" (1 200 € TTC, >= seuil 500 €). Impossible de déterminer sur la seule facture si ce remplacement est à l'identique (→ charge 6152, maintien de la catégorie actuelle) ou s'il améliore/prolonge significativement la durée de vie de la chaudière (→ immobilisation 2315, split_operation avec 600 € en charge + 1 200 € en immo). Question précise à poser au client : \"Le brûleur remplacé est-il un modèle identique à celui d'origine, ou s'agit-il d'un modèle plus performant ou prolongeant la durée de vie de votre chaudière ?\" — Split possible si amélioration confirmée : 600 € charge (cat. 8) + 1 200 € immo (cat. 13, compte 2315)."
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "Facture mixte avec remplacement complet de brûleur à 1 200 € TTC (> seuil 500 €). Impossible de déterminer sur la seule facture si ce remplacement est à l'identique (→ charge 6152) ou constitue une amélioration/prolongation de durée de vie de la chaudière (→ immobilisation 2315 + split_operation possible : 600 € en charge pour main-d'œuvre et pièces détachées, 1 200 € en immo pour le brûleur). Question à poser au client : \"Le brûleur remplacé est-il un modèle identique à l'ancien, ou s'agit-il d'un modèle amélioré (meilleur rendement, technologie différente) ? Cette information est nécessaire pour déterminer si ce remplacement doit être passé en charge ou immobilisé.\""
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_test",
+    "alerte": "cas ambigu"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_893",
+    "alerte": "cas ambigu"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_892",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx4yuUZeP2K4Eiqv2ZCX'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_891",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx4yuamQibZtStD44gCm'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_893",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx4yvQNcAJeREQPQnPKy'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_894",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx4yvmT1UeSCeEVHJUmA'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_895",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx4yw8HTFzJjZYuz1yPF'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx4ywSdUKzPYiWVKTJxz'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx4z4M7aXLAhkmz6QjAN'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_902",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx4z4M7agADPYFNffJiw'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx4z9JWxnx2bBY87YB1q'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_892",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx56tRkd5nGgwociPT6h'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_891",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx56tWiX9qtfkTbj5rVX'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_894",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx56uMZZqFvmTBd7XA1X'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_893",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx56uM52PgGeLoaakcRL'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_895",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx56uu4ZFCaF9cA2zsHd'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx56uw3cR3QGcH8zRkVJ'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx571k3MVoM4udtRXS2M'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_902",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx571nX6PCYRp2s5B1Qn'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx572LWGi2rfbocNaF2o'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_891",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DF9cKe76YBH7uPQ9D'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_892",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DFAMSEQUoHym1anrx'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_893",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DFnZPoi13iD4tuirN'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_894",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DFqnMrNj4cYwoH3AY'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_895",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DGSk2GFi8UnV6VjZh'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DGYChD6ns7Fk8gP78'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DP4cX3y3yiymKBCaX'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_902",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DP4N6Vn1cb88X3EUq'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5DPfKyuVAhh9auQ9Cp'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_892",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5YA7XT4UB9MXqBQet8'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_891",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5YAExjTiceHhvM4mbf'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_893",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5YAfWgXZ42DAwSx5Ag'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_894",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5YAzMhYAXMjxYCxdeH'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_895",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5YBPRCqNpAPfmN2o1E'}"
+  },
+  {
+    "company_id": "company_1",
+    "operation_id": "op_896",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5YBeJK4qeFjX6ffnem'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5YHfSwnDYLDzcmcYzs'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_902",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5YHiB95cwN7DVbqwbb'}"
+  },
+  {
+    "company_id": "company_2",
+    "operation_id": "op_903",
+    "alerte": "ERREUR_TECHNIQUE : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.'}, 'request_id': 'req_011CZx5YJDvtajRtntRqrdLU'}"
+  }
+]
