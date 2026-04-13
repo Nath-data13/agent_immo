@@ -90,5 +90,5 @@ def surveiller_run(company_id: str):
         log.warning("[monitoring] ALERTE : %s", " | ".join(alertes))
         _envoyer_alerte_slack(message)
     else:
-        log.info("[monitoring] %s — métriques OK (recall=%.1%%, escalade=%.1%%)",
+        log.info("[monitoring] %s — métriques OK (recall=%.1f%%, escalade=%.1f%%)",
                  company_id, recall * 100, escalade * 100)

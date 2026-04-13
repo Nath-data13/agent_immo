@@ -1,72 +1,17 @@
 [
   {
-    "company_id": "company_1",
-    "operation_id": "op_894",
-    "message": "Bonjour, pourriez-vous préciser la nature des travaux réalisés par Leroy Merlin (aménagement bureau) ? S'agit-il d'une amélioration durable (ex : cloisonnement, électricité, peinture) ou d'une réparation/entretien courant ? Merci."
-  },
-  {
-    "company_id": "company_1",
-    "operation_id": "op_896",
-    "message": "Bonjour, pourriez-vous préciser si le développement de l'outil interne réalisé par le prestataire IT est désormais fonctionnel et utilisé durablement dans l'entreprise ? Si oui, pourriez-vous nous indiquer la date de mise en service ? Merci."
-  },
-  {
-    "company_id": "company_1",
-    "operation_id": "op_893",
-    "message": "Bonjour, nous avons reclassifié votre achat MacBook Pro 14\" (2 149 € TTC du 02/05/2024) en immobilisation matériel informatique. Pourriez-vous nous indiquer la date de mise en service de cet équipement afin que nous puissions calculer votre dotation aux amortissements ? Merci."
+    "company_id": "company_2",
+    "operation_id": "op_901",
+    "message": "Bonjour, nous analysons votre dépense IKEA du 23 mai 2024 d'un montant de 800 €, actuellement classée en \"Mobilier\" (charge).\n\nEn tant que LMNP, le seuil d'immobilisation est de 500 € par article. Votre ticket de caisse ne nous permet pas de voir le détail des articles achetés.\n\nPourriez-vous nous transmettre le **ticket de caisse détaillé** (avec le prix unitaire de chaque article) ou nous indiquer :\n- La **liste des articles achetés** et leur prix respectif ?\n- S'agissait-il de petits accessoires de décoration (cadres, coussins, bougies…) ou de mobilier (étagère, table, lampadaire…) ?\n\nCette information est indispensable pour déterminer si certains articles doivent être immobilisés plutôt que passés en charge, ce qui a un impact direct sur votre déclaration fiscale BIC. Merci !"
   },
   {
     "company_id": "company_2",
     "operation_id": "op_901",
-    "message": "Bonjour, nous avons analysé votre achat IKEA du 23/05/2024 d'un montant de 800 € (Accessoires / déco – Mobilier). Ce bien dépasse le seuil de 500 € TTC et doit être immobilisé sur 10 ans. Afin de calculer la dotation aux amortissements de la première année, pourriez-vous nous indiquer la date à laquelle ce mobilier a été mis en service (date d'installation dans le logement) ? Merci d'avance !"
+    "message": "Bonjour, nous analysons votre dépense du 23/05/2024 chez IKEA d'un montant de 800 € (réf. op_901 — \"Accessoires / déco\").\n\nLe ticket joint ne contient malheureusement pas le détail des articles achetés. En tant que LMNP, nous devons vérifier le prix unitaire de chaque article : si un bien coûte 500 € TTC ou plus et est destiné à durer plus d'un an (meuble, luminaire, etc.), il doit être immobilisé à l'actif plutôt que passé en charge.\n\nPourriez-vous nous fournir un ticket ou une facture détaillé(e) mentionnant chaque article avec son prix unitaire ? Cela nous permettra de vous appliquer le traitement comptable le plus avantageux fiscalement. Merci !"
   },
   {
     "company_id": "company_2",
     "operation_id": "op_901",
-    "message": "Bonjour, dans le cadre du suivi de votre dossier LMNP, nous avons reclassé votre achat IKEA du 23/05/2024 (800 € TTC - Mobilier) en immobilisation (compte 2184). Afin de calculer votre première dotation aux amortissements, pourriez-vous nous indiquer la date de mise en service de ce mobilier (c'est-à-dire la date à laquelle il a été installé dans le logement loué) ? Merci d'avance."
-  },
-  {
-    "company_id": "company_2",
-    "operation_id": "op_901",
-    "message": "Bonjour, concernant votre achat IKEA du 23/05/2024 (mobilier, 800€), nous avons besoin de la date de mise en service de ce mobilier afin de calculer l'amortissement. Pourriez-vous nous l'indiquer ? Merci."
-  },
-  {
-    "company_id": "company_2",
-    "operation_id": "op_901",
-    "message": "Bonjour, nous avons bien enregistré votre achat IKEA du 23/05/2024 d'un montant de 800,00 €. Afin de comptabiliser correctement cette dépense, nous avons besoin du détail de votre ticket de caisse. Pourriez-vous nous indiquer la liste des articles achetés avec le prix unitaire TTC de chacun ? En effet, tout article d'un montant unitaire supérieur ou égal à 500 € TTC doit être immobilisé à l'actif (et amorti sur plusieurs années) plutôt que passé directement en charge. Merci de nous transmettre soit un ticket détaillé, soit la liste des articles avec leurs prix respectifs."
-  },
-  {
-    "company_id": "company_2",
-    "operation_id": "op_901",
-    "message": "Bonjour,\n\nNous analysons votre dépense du 23/05/2024 chez IKEA d'un montant de 800,00 € (libellé : \"Accessoires / déco\").\n\nAfin de l'enregistrer correctement dans votre comptabilité LMNP, nous avons besoin du **détail des articles achetés**, car la règle comptable s'applique article par article :\n- Tout bien dont le prix unitaire est **≥ 500 € TTC** et dont la durée d'utilisation dépasse 1 an doit être **immobilisé** (ce qui vous permet de l'amortir sur plusieurs années et de réduire votre résultat BIC).\n- Les articles unitairement **< 500 € TTC** restent en charge déductible immédiatement.\n\nPourriez-vous nous transmettre :\n1. La **liste des articles** achetés avec leur **prix unitaire TTC**\n2. Et/ou le **ticket de caisse détaillé** si vous ne l'avez pas encore joint\n\nMerci d'avance pour votre retour 🙏"
-  },
-  {
-    "company_id": "company_2",
-    "operation_id": "op_901",
-    "message": "Bonjour,\n\nNous analysons votre achat IKEA du 23/05/2024 pour un montant de 800,00 € (libellé : \"Accessoires / déco\").\n\nAfin de le comptabiliser correctement, nous avons besoin du **détail de votre ticket de caisse ou facture**, et notamment :\n\n1. **La liste des articles achetés** avec leur désignation précise et leur prix unitaire.\n2. Pour chaque article dont le prix unitaire est **≥ 500 € TTC** : s'agit-il d'un meuble ou d'un objet destiné à durer plus d'un an dans le logement loué ?\n\n> ℹ️ En LMNP, tout bien à usage durable dont la valeur unitaire est ≥ 500 € TTC doit être immobilisé (amorti sur plusieurs années) et non passé en charge directement. Une mauvaise classification peut entraîner un risque de redressement fiscal.\n\nPourriez-vous nous transmettre le ticket détaillé ou nous confirmer la nature des achats ? Merci d'avance !"
-  },
-  {
-    "company_id": "company_2",
-    "operation_id": "op_901",
-    "message": "Bonjour,\n\nNous avons bien enregistré votre achat chez IKEA du 23 mai 2024 d'un montant de 800 €.\n\nLe libellé \"Accessoires / déco\" étant générique, nous avons besoin de précisions pour le classer correctement en comptabilité (impact sur votre déclaration BIC) :\n\n**1. Pouvez-vous nous communiquer le ticket de caisse détaillé** (photo ou scan) listant chaque article avec son prix unitaire ?\n\n**2. Pour chaque article dont le prix unitaire est ≥ 500 € TTC**, pouvez-vous confirmer :\n   - La nature exacte du bien (ex : canapé, table, lampe de salon…) ?\n   - Sa durée d'utilisation prévue est-elle supérieure à 1 an ?\n\n**Pourquoi c'est important** : en LMNP, les biens durables ≥ 500 € TTC par unité doivent être immobilisés et amortis sur plusieurs années (mobilier : 10 ans), tandis que les articles < 500 € ou de décoration sans durée de vie > 1 an sont déductibles immédiatement. Une mauvaise classification peut entraîner un risque de redressement fiscal.\n\nMerci d'avance pour votre retour.\n\nL'équipe Dougs"
-  },
-  {
-    "company_id": "company_2",
-    "operation_id": "op_901",
-    "message": "Bonjour,\n\nNous avons bien reçu votre ticket IKEA du 23/05/2024 d'un montant de 800 €, actuellement classé en \"Mobilier\" (charge).\n\nAfin de valider le traitement comptable correct, nous avons besoin du **ticket de caisse détaillé** mentionnant chaque article acheté avec son prix unitaire.\n\nEn effet, selon les règles LMNP applicables à votre dossier :\n- Tout bien dont le **prix unitaire est ≥ 500 € TTC** (mobilier, luminaire, etc.) doit être **immobilisé** et amorti sur sa durée de vie — il ne peut pas être passé directement en charge.\n- Les articles dont le prix unitaire est **< 500 € TTC** (accessoires, déco, petits objets) restent en charge et sont déductibles immédiatement.\n\nPourriez-vous nous transmettre le ticket complet avec le détail article par article ? Vous pouvez le déposer directement dans votre espace Dougs.\n\nMerci beaucoup !"
-  },
-  {
-    "company_id": "company_2",
-    "operation_id": "op_901",
-    "message": "Bonjour,\n\nNous analysons votre achat IKEA du 23/05/2024 d'un montant de 800 €, actuellement classé en charge \"Mobilier\".\n\nEn comptabilité LMNP, la règle du seuil d'immobilisation (500 € TTC) s'applique **article par article**. Selon le détail de vos achats, certains articles pourraient devoir être immobilisés plutôt que passés en charge.\n\nPourriez-vous nous transmettre le **ticket de caisse détaillé** avec la liste des articles et leur prix unitaire ? Si vous ne l'avez plus, un récapitulatif de vos achats est disponible dans votre compte IKEA Family.\n\nMerci d'avance pour votre retour 🙏"
-  },
-  {
-    "company_id": "company_1",
-    "operation_id": "op_test",
-    "message": "Merci de préciser"
-  },
-  {
-    "company_id": "company_1",
-    "operation_id": "op_893",
-    "message": "Merci de préciser"
+    "message": "Bonjour,\n\nNous avons bien enregistré votre achat IKEA du 23 mai 2024 d'un montant de 800,00 €, actuellement classé en \"Mobilier\" (charge).\n\nAfin de valider le traitement comptable correct de cette dépense, nous avons besoin du **ticket de caisse ou de la facture détaillée** précisant :\n- La **liste de chaque article** acheté\n- Le **prix unitaire TTC** de chaque article\n- La **quantité** de chaque article\n\nEn effet, en tant que LMNP, tout bien meublant d'une valeur unitaire **>= 500 € TTC** doit obligatoirement être inscrit à l'actif (immobilisé et amorti), et non passé en charge directement. À l'inverse, les petits accessoires de décoration en dessous de ce seuil restent bien en charge.\n\nPourriez-vous nous transmettre ce justificatif détaillé ?\n\nMerci d'avance,\nL'équipe Dougs"
   }
 ]

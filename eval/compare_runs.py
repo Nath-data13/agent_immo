@@ -1,11 +1,14 @@
 import json
 import sys
 from pathlib import Path
+from datetime import datetime
 sys.path.insert(0, str(Path(__file__).parent))
+
+# import fonction qui charge les bonnes réponses depuis compute_metrics.py
 from compute_metrics import charger_ground_truth
 
 # ---------------------------------------------------------------------------
-# COMPARE RUNS — Compare N runs côte à côte
+# COMPARE RUNS — Compare N runs côte à côte et sauvegarde resultats
 #
 # Usage :
 #   python eval/compare_runs.py                      ← tous les outputs dispo
@@ -14,121 +17,176 @@ from compute_metrics import charger_ground_truth
 # ---------------------------------------------------------------------------
 
 
-def comparer(fichiers: list[Path], company_id: str | None = None):
-    runs = []
-    for f in fichiers:
-        with open(f, encoding="utf-8") as fp:
-            data = json.load(fp)
-        meta = data["metadata"]
-        if company_id and meta.get("company_id") != company_id:
+def comparer(fichiers: list, company_id: str = None):
+    """ compare plusieurs runs et sauvegarde les résultats dans compare_history.json"""
+
+    # 1 chargement de tous les runs
+    liste_runs = []
+    for fichier in fichiers:
+        with open(fichier, encoding="utf-8") as f:
+            data = json.load(f)
+
+        metadonnees = data["metadata"]
+
+        # si on filtre par company, on saute les autres company
+        if company_id and metadonnees.get("company_id") != company_id:
             continue
-        outputs = {r["operation_id"]: r["runs"][0] for r in data["results"] if r["runs"]}
-        runs.append({"meta": meta, "outputs": outputs, "fichier": f.name})
 
-    if not runs:
+        # on transforme les reusltats en dict indexé par operation_id
+        decisions_agent = {}
+        for r in data["results"]:
+            if r["runs"]:
+                decisions_agent[r["operation_id"]] = r["runs"][0]
+
+        liste_runs.append({
+            "metadonnees": metadonnees,
+            "decisions_agent": decisions_agent,
+            "nom_fichier": fichier.name
+        })     
+    if not liste_runs:
         print("Aucun run trouvé.")
-        return
+        return       
 
-    gt = charger_ground_truth()
-    cid = runs[0]["meta"].get("company_id")
-    gt_filtree = {k: v for k, v in gt.items() if v["company_id"] == cid}
+    # 2 chargement de la verite terrain
+    source_verite = charger_ground_truth()
+    company_analysee = liste_runs[0]["metadonnees"].get("company_id")
 
-    n = len(runs)
-    print(f"\n{'='*75}")
-    print(f"  COMPARAISON — {cid} — {n} run(s)")
-    for i, r in enumerate(runs, 1):
-        print(f"  Run {i} : {r['meta'].get('run_id')}  ({r['fichier']})")
-    print(f"{'='*75}\n")
+    verite_filtree = {}
+    for op_id, verite in source_verite.items():
+        if verite["company_id"] == company_analysee:
+            verite_filtree[op_id] = verite
 
-    # ── Tableau décision par décision ─────────────────────────────────────
-    col = 16
-    header = f"  {'op_id':<10} {'attendu':<{col}}" + "".join(f" run{i:<{col-3}}" for i in range(1, n+1))
-    print(header)
-    print("  " + "─" * (10 + col + n * col))
+    nombre_runs = len(liste_runs)   
 
-    instables = []
-    for op_id, verite in gt_filtree.items():
-        attendu = verite["decision_attendue"]
-        decisions = [r["outputs"].get(op_id, {}).get("decision", "MANQUANTE") for r in runs]
-        stable = len(set(decisions)) == 1
+    # 3 analyse des décisions par opération
+    operations_instables = []
+    decisions_par_operation = []
 
-        if not stable:
-            instables.append(op_id)
+    for op_id, verite in verite_filtree.items():
+        decision_attendue = verite["decision_attendue"]
 
-        statut = "  " if stable else "⚠️"
-        ligne = f"  {statut}{op_id:<8} {attendu:<{col}}"
-        for d in decisions:
-            ok = "✅" if d == attendu else "❌"
-            ligne += f" {ok}{d:<{col-2}}"
-        print(ligne)
+        # On collecte la décision de chaque run pour cette opération
+        liste_decisions = []
+        for run in liste_runs:
+            decision = run["decisions_agent"].get(op_id, {}).get("decision", "MANQUANTE")
+            liste_decisions.append(decision)
 
-    # ── Moyenne par opération ─────────────────────────────────────────────
-    print(f"\n{'─'*75}")
-    print(f"  MOYENNE PAR OPÉRATION ({n} runs)")
-    print(f"{'─'*75}")
-    for op_id, verite in gt_filtree.items():
-        attendu = verite["decision_attendue"]
-        decisions = [r["outputs"].get(op_id, {}).get("decision", "MANQUANTE") for r in runs]
-        from collections import Counter
-        comptage = Counter(decisions)
-        dominant = comptage.most_common(1)[0]
-        taux = dominant[1] / n
-        ok = "✅" if dominant[0] == attendu else "❌"
-        details = "  ".join(f"{d}:{c}/{n}" for d, c in comptage.most_common())
-        print(f"  {ok} {op_id:<10} {details}")
-    print()
+        # L'opération est stable si tous les runs ont donné la même décision
+        est_stable = len(set(liste_decisions)) == 1
+        if not est_stable:
+            operations_instables.append(op_id)
 
-    # ── Métriques par run ─────────────────────────────────────────────────
-    print(f"\n{'─'*75}")
-    print(f"  {'Métrique':<25}" + "".join(f" {'Run '+str(i):>{col}}" for i in range(1, n+1)))
-    print("  " + "─" * (25 + n * (col + 1)))
+        # On compte manuellement combien de fois chaque décision apparaît
+        comptage = {}
+        for decision in liste_decisions:
+            if decision not in comptage:
+                comptage[decision] = 0
+            comptage[decision] += 1
 
-    recalls = []
-    for i, run in enumerate(runs):
-        decisions_run = []
-        for op_id, verite in gt_filtree.items():
-            pred = run["outputs"].get(op_id, {}).get("decision", "MANQUANTE")
-            decisions_run.append({"predicted": pred, "actual": verite["decision_attendue"],
-                                   "difficulty": verite.get("difficulty", "?"),
-                                   "correct": pred == verite["decision_attendue"]})
-        total = len(decisions_run)
-        corrects = sum(1 for d in decisions_run if d["correct"])
-        immo_decides = [d for d in decisions_run if d["actual"] in {"reclassification", "split_operation"} and d["predicted"] != "human_review"]
-        recall = sum(1 for d in immo_decides if d["correct"]) / len(immo_decides) if immo_decides else 0
-        recalls.append(recall)
+        # On trie du plus fréquent au moins fréquent
+        frequences = []
+        for decision, nb_fois in sorted(comptage.items(), key=lambda x: x[1], reverse=True):
+            frequences.append({"decision": decision, "nb_fois": nb_fois, "sur": nombre_runs})
+
+        decisions_par_operation.append({
+            "operation_id":      op_id,
+            "decision_attendue": decision_attendue,
+            "est_stable":        est_stable,
+            "decisions_par_run": liste_decisions,
+            "frequences":        frequences
+        })
+
+
+    # 4 Calcul du score et recall par run 
+    liste_recalls = []
+
+    for run in liste_runs:
+        decisions_ce_run = []
+
+        for op_id, verite in verite_filtree.items():
+            decision_agent = run["decisions_agent"].get(op_id, {}).get("decision", "MANQUANTE")
+            decisions_ce_run.append({
+                "decision_agent":    decision_agent,
+                "decision_attendue": verite["decision_attendue"],
+                "correct":           decision_agent == verite["decision_attendue"]
+            })
+
+        # Score global = % de bonnes réponses toutes opérations confondues
+        total = len(decisions_ce_run)
+        corrects = sum(1 for d in decisions_ce_run if d["correct"])
         run["score"] = corrects / total if total else 0
+
+        # Recall strict = % d'immobilisations correctement détectées (sans escalade)
+        immos_decidees = []
+
+        for d in decisions_ce_run:
+            if d["decision_attendue"] in {"reclassification", "split_operation"}:
+                if d["decision_agent"] != "human_review":
+                    immos_decidees.append(d)
+        if immos_decidees:
+            recall = sum(1 for d in immos_decidees if d["correct"]) / len(immos_decidees)
+        else:
+            recall = 0
+        liste_recalls.append(recall)
         run["recall"] = recall
 
-    scores_str = "".join(f" {r['score']:>{col}.1%}" for r in runs)
-    recalls_str = "".join(f" {r['recall']:>{col}.1%}" for r in runs)
-    print(f"  {'Score global':<25}{scores_str}")
-    print(f"  {'Recall strict':<25}{recalls_str}")
+    # 5 Sauvegarde complète dans compare_history.json 
+    dossier_resultats = Path(__file__).parent / "results"
+    dossier_resultats.mkdir(exist_ok=True)
+    fichier_historique = dossier_resultats / "compare_history.json"
 
-    # ── Stabilité ─────────────────────────────────────────────────────────
-    print(f"\n{'─'*75}")
-    if recalls:
-        ecart = max(recalls) - min(recalls)
-        signe = "⚠️  instable" if ecart > 0.10 else "✅ stable"
-        print(f"  Variance recall : min={min(recalls):.1%}  max={max(recalls):.1%}  écart={ecart:.1%}  {signe}")
-    print(f"  Opérations instables : {instables if instables else 'aucune'}")
-    print(f"{'='*75}\n")
+    # Construction de l'entrée
+    nouvelle_entree = {
+        "date":                    datetime.now().isoformat(),
+        "company_id":              company_analysee,
+        "nombre_runs":             nombre_runs,
+        "operations_instables":    operations_instables,
+        "variance_recall":         round(max(liste_recalls) - min(liste_recalls), 3) if liste_recalls else None,
+        "decisions_par_operation": decisions_par_operation,  # détail complet par opération
+        "detail_runs":             []
+    }
 
+    # Infos par run
+    for run in liste_runs:
+        nouvelle_entree["detail_runs"].append({
+            "run_id":         run["metadonnees"].get("run_id"),
+            "model":          run["metadonnees"].get("model"),
+            "prompt_version": run["metadonnees"].get("prompt_version"),
+            "score_global":   round(run.get("score", 0), 3),
+            "recall_strict":  round(run.get("recall", 0), 3),
+        })
 
+    # Chargement de l'historique existant (ou liste vide si premier appel)
+    if fichier_historique.exists():
+        with open(fichier_historique, encoding="utf-8") as f:
+            historique = json.load(f)
+    else:
+        historique = []
+
+    historique.append(nouvelle_entree)
+    with open(fichier_historique, "w", encoding="utf-8") as f:
+        json.dump(historique, f, ensure_ascii=False, indent=2)
+
+    print(f"✅ Comparaison sauvegardée → {fichier_historique}")
+
+#  Lancement depuis le terminal 
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("--last", type=int, default=None, help="N derniers runs")
-    parser.add_argument("--company", type=str, default=None, help="Filtrer par company_id")
+    parser.add_argument("--last",    type=int, default=None, help="N derniers runs (ex: --last 5)")
+    parser.add_argument("--company", type=str, default=None, help="Filtrer par company (ex: --company company_1)")
     args = parser.parse_args()
 
-    outputs_path = Path(__file__).parent / "outputs"
-    fichiers = sorted(outputs_path.glob("*.json"))
+    # Récupération de tous les fichiers outputs, triés chronologiquement
+    dossier_outputs = Path(__file__).parent / "outputs"
+    tous_les_fichiers = sorted(dossier_outputs.glob("*.json"))
 
-    if not fichiers:
+    if not tous_les_fichiers:
         print("Aucun fichier dans eval/outputs/")
         sys.exit(1)
 
+    # Si --last est précisé, on ne prend que les N derniers
     if args.last:
-        fichiers = fichiers[-args.last:]
+        tous_les_fichiers = tous_les_fichiers[-args.last:]
+    comparer(tous_les_fichiers, company_id=args.company)     
 
-    comparer(fichiers, company_id=args.company)

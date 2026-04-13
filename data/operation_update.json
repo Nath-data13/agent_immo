@@ -7,7 +7,7 @@
     "wording": "IKEA - Mobilier bureau",
     "amount_eur": -1240.0,
     "category": "Mobilier",
-    "category_id": 11,
+    "category_id": 1,
     "file_uuid": "uuid-c1-f1a2"
   },
   {
@@ -84,7 +84,7 @@
     "wording": "Darty - Electroménager",
     "amount_eur": -2500.5,
     "category": "Électroménager",
-    "category_id": 9,
+    "category_id": 11,
     "file_uuid": "uuid-c2-f2b3"
   },
   {

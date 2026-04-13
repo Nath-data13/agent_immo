@@ -91,7 +91,7 @@ def lancer_analyse(company_id: str, tache_id: str) -> list:
         return decision, trace
 
     decisions = list(etat.values())
-    with ThreadPoolExecutor(max_workers=min(len(operations_restantes) or 1, 2)) as pool:
+    with ThreadPoolExecutor(max_workers=min(len(operations_restantes) or 1, 1)) as pool:# passage à 1.1 au lieu de 1.2 car trop error rate limit avec claude
         futures = {pool.submit(_analyser, op): op for op in operations_restantes}
         for future in as_completed(futures):
             decision, trace = future.result()
@@ -116,12 +116,12 @@ def lancer_analyse(company_id: str, tache_id: str) -> list:
         log.info("Opération(s) en attente → tâche non clôturée")
 
     # ── 6. Sauvegarde + nettoyage ──────────────────────────────────────────
-    sauvegarder_output(company_id=company_id, decisions=decisions)
+    sauvegarder_output(company_id=company_id, liste_decisions=decisions)
     checkpoint.supprimer(company_id, tache_id)
 
     try:
         save_run(company_id=company_id, tache_id=tache_id, llm_model="claude-sonnet-4-6",
-                 tools_trace=tools_trace_global, rapport_final=json.dumps(rapport, ensure_ascii=False))
+                 historique_outils=tools_trace_global, rapport_final=json.dumps(rapport, ensure_ascii=False))
     except Exception as e:
         log.error("Erreur sauvegarde Neon : %s", e)
 
