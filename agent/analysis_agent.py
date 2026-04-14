@@ -136,7 +136,11 @@ Opération à analyser :
     tools_trace = []
     decision_finale = None
 
-    while True:
+    max_steps = 6
+    step_count = 0
+
+    while step_count < max_steps:
+        step_count += 1
         response = client.messages.create(
             model=seuils["llm_model"],
             max_tokens=2048,
