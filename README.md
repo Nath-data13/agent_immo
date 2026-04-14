@@ -2,7 +2,7 @@
 
 Cas d'étude AI Agent Engineer — automatisation de la révision de clôture comptable.
 
-**Problème** : les comptables Dougs doivent vérifier manuellement que les dépenses clients
+**Problème** : les comptables doivent vérifier manuellement que les dépenses clients
 n'ont pas été passées en charge alors qu'elles auraient dû être immobilisées.
 Avec le volume de la base client, ce traitement manuel n'est plus tenable.
 
