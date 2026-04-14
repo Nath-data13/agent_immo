@@ -120,7 +120,8 @@ def lancer_analyse(company_id: str, tache_id: str) -> list:
     checkpoint.supprimer(company_id, tache_id)
 
     try:
-        save_run(company_id=company_id, tache_id=tache_id, llm_model="claude-sonnet-4-6",
+        seuils = charger_seuils()
+        save_run(company_id=company_id, tache_id=tache_id, llm_model=seuils.get("llm_model", "unknown"),
                  historique_outils=tools_trace_global, rapport_final=json.dumps(rapport, ensure_ascii=False))
     except Exception as e:
         log.error("Erreur sauvegarde Neon : %s", e)
