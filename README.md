@@ -6,7 +6,7 @@ Cas d'étude AI Agent Engineer — automatisation de la révision de clôture co
 n'ont pas été passées en charge alors qu'elles auraient dû être immobilisées.
 Avec le volume de la base client, ce traitement manuel n'est plus tenable.
 
-**Problème** : Cet agent automatise la détection et la reclassification des dépenses comptables en immobilisations, en combinant LLM et logique métier déterministe.
+**Objectif** : Cet agent automatise la détection et la reclassification des dépenses comptables en immobilisations, en combinant LLM et logique métier déterministe.
 
 ---
 
@@ -14,7 +14,7 @@ Avec le volume de la base client, ce traitement manuel n'est plus tenable.
 
 - Python 3.10+
 - pip
-- Accès à une clé API LLM (Anthropic / OpenAI)
+- Accès à une clé API LLM (Anthropic)
 
 ---
 
@@ -78,25 +78,37 @@ Les cas ambigus sont **systématiquement escaladés** en `human_review`.
 
 ## Partie 2 — Architecture agentique
 
-### Flux principal
+### Flux agent principal
 
 ```
 python -m agent.orchestrator
         │
-        ├── 1. CONTEXT AGENT (Python pur)
-        │       get_company_context → get_operations → get_categories → get_accounting_rules (RAG)
+        ├── 0. INITIALISATION
+        │       Vérification de la connexion à la base Neon DB.
         │
-        ├── 2. ANALYSIS AGENT x N opérations (LLM — claude-sonnet-4-6)
-        │       get_operation_file → soumettre_decision
-        │       ↓ si zone grise (0.70 ≤ conf < seuil_auto)
-        │       CRITIC AGENT (LLM — second regard)
+        ├── 1. COLLECTE DU CONTEXTE (Context Agent)
+        │       Récupération des données client + règles fiscales (RAG).
+        │       Filtrage via CHECKPOINT pour ne traiter que les nouvelles opérations.
         │
-        ├── 3. EXECUTOR (Python pur)
-        │       update_operation_category | split_operation
-        │       alerte_collaborateur | send_client_message
+        ├── 2. ANALYSE DES OPÉRATIONS (Analysis Agent - LLM)
+        │       Analyse de chaque opération une par une.
+        │       │
+        │       ├── Score élevé (>= 0.80) : Décision validée directement.
+        │       ├── Zone de doute (0.70 à 0.79) : Appel du CRITIC AGENT (IA de contrôle).
+        │       └── Score faible (< 0.70) : Envoi direct en revue humaine.
+        │       │
+        │       └── Sauvegarde immédiate dans le CHECKPOINT (sécurité anti-crash).
         │
-        └── 4. CLÔTURE
-                complete_tache_dougs si toutes opérations résolues
+        ├── 3. EXÉCUTION (Executor)
+        │       Application technique des décisions (Reclassification, Split, etc.).
+        │
+        ├── 4. CLÔTURE ET SAUVEGARDE
+        │       Fermeture de la tâche Dougs si tout est traité.
+        │       Enregistrement du rapport final dans Neon DB et en JSON local.
+        │       Suppression du Checkpoint (travail terminé).
+        │
+        └── 5. SURVEILLANCE (Monitoring)
+                Analyse automatique du taux d'erreur du run.
 ```
 
 ### Tools disponibles
@@ -134,32 +146,56 @@ Ce prototype **simule l'intégration finale** dans l'écosystème de production,
 
 ---
 
-## Partie 3 — Premiers résultats et problèmes
+## Partie 3 — Résultats et Suivis
 
-### Problème 1 — Agent trop prudent
+### Flux d'évaluation
+
+```
+python eval/run_eval.py
+        │
+        ├── 1. INITIALISATION DE LA SÉRIE
+        │       Récupération des paramètres (Nombre de runs, Company ciblée).
+        │       Scan du dossier /outputs pour mémoriser l'état avant les tests.
+        │
+        ├── 2. BOUCLE D'EXÉCUTION (N fois)
+        │       Appel de lancer_analyse() → Déclenche l'Orchestrateur complet.
+        │       Pause de 30s entre chaque run (Évite le blocage des API LLM).
+        │
+        ├── 3. COLLECTE DES RÉSULTATS
+        │       Identification des nouveaux fichiers JSON générés dans /outputs.
+        │       Calcul des métriques (Recall / Accuracy) via compute_metrics.py.
+        │
+        ├── 4. ANALYSE DE LA STABILITÉ
+        │       Calcul de la Variance : Écart entre le meilleur et le pire Recall.
+        │       Détection des opérations instables (celles où l'IA a hésité).
+        │       Verdict : "Stable" si l'écart est inférieur à 10%.
+        │
+        └── 5. ARCHIVAGE FINAL
+                Enregistrement dans eval_stabilites_history.json.
+                (Date, Modèle utilisé, Score de stabilité, Liste des erreurs).`
+```
+
+### 1 — Agent trop prudent
 **Symptôme** : trop de `human_review` sur des cas évidents → escalade_inutile élevé.
 
 **Court terme** : ajuster les seuils dans `configs/thresholds.yaml` sans toucher au code.
 Baisser `seuil_critic_min` de 0.70 à 0.65, retravailler le prompt pour qu'il soit moins hésitant.
 
-**Moyen terme** : pipeline d'évaluation `eval/` avec ground truth — mesurer recall_strict
-et escalade_inutile sur chaque version de prompt. Ne déployer que si les métriques s'améliorent.
+**Moyen terme** : pipeline d'évaluation `eval/` avec ground truth — mesurer recall_strict et escalade_inutile sur chaque version de prompt. Ne déployer que si les métriques s'améliorent.
 
-### Problème 2 — Tool `get_operation_file` tombe en erreur
+### 2 — Tool `get_operation_file` tombe en erreur
 **Symptôme** : l'agent reçoit une erreur lors de la récupération des pièces jointes.
 
-**Court terme** : retry automatique avec backoff exponentiel (1s, 2s, 4s) — déjà implémenté
-dans `appeler_avec_retry()`. Si échec après 3 tentatives → `human_review` avec raison technique.
+**Court terme** : Filet de sécurité dans orchestrator.py si l’appel échoue, le système ne crash pas, l’opération est isolée et routée vers `Human_review` - Plan de secours avec `checkpoint.py` qui sauvegarde l'état d'avancement
 
-**Moyen terme** : monitorer le taux d'erreur en DB (`run_decisions`), alerter si > 5%.
+**Moyen terme** : Réduire le volume human_review` avec un retry (ex : 3 tentatives) - Maintenir les pytests/test_tools.py` pour validation fonctionnement - Analyse de l’historique et de la traçabilité des runs dans Neon pour essayer d’identifier des patterns d’erreurs pour traiter l’origine de la panne (rate_limit, erreur serveur 500)
 
-### Problème 3 — Agent interrompt son analyse
+### 3 — Agent interrompt son analyse
 **Symptôme** : le LLM s'arrête entre deux étapes sans soumettre de décision.
 
-**Court terme** : forcer la décision via le tool `soumettre_decision` — marqué OBLIGATOIRE
-dans le prompt. Si l'agent ne le soumet pas → fallback automatique en `human_review`.
+**Court terme** : utiliser le `checkpoint.py` pour limiter les ressources et gagner du temps - forcer l’agent à aller au bout de l’analyse dans le prompt - Ajustement des pauses entre les runs pour respecter les quotas (Rate Limits) des fournisseurs. 
 
-**Moyen terme** : ajouter `tool_choice` Anthropic pour forcer l'appel au tool de décision.
+**Moyen terme** : traçabilité  Néon : audit du raisonnement et diagnostic - Architecture multi-agents (hybride)
 
 ---
 
