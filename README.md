@@ -1,10 +1,12 @@
-# AI Agent — Révision des immobilisations @ Dougs
+# AI Agent — Révision des immobilisations 
 
 Cas d'étude AI Agent Engineer — automatisation de la révision de clôture comptable.
 
 **Problème** : les comptables doivent vérifier manuellement que les dépenses clients
 n'ont pas été passées en charge alors qu'elles auraient dû être immobilisées.
 Avec le volume de la base client, ce traitement manuel n'est plus tenable.
+
+**Problème** : Cet agent automatise la détection et la reclassification des dépenses comptables en immobilisations, en combinant LLM et logique métier déterministe.
 
 ---
 
@@ -122,11 +124,13 @@ python -m agent.orchestrator
 | `request_client_info` | Information manquante | Message client |
 | `human_review` | Cas ambigu ou conf < 0.70 | Alerte comptable |
 
-### Intégration cible avec l'existant Dougs
-Ce prototype simule l'intégration finalE dans l'écosystéme de production.
-- L'agent s'intègre via le **serveur MCP Dougs** — chaque tool correspond à un appel API interne
-- La tâche est créée automatiquement par le système Dougs et clôturée par l'agent si tout est résolu
-- Les cas `human_review` restent dans la queue du comptable avec la raison d'escalade
+
+### Intégration cible avec l'existant
+Ce prototype **simule l'intégration finale** dans l'écosystème de production, mais **n'est pas encore connecté au serveur MCP**.
+
+- À terme, l'agent s'intégrera via le **serveur MCP** — chaque tool correspondra à un appel API interne
+- La tâche sera créée automatiquement par le système et clôturée par l'agent si tout est résolu
+- Les cas `human_review` resteront dans la queue du comptable avec la raison d'escalade
 
 ---
 
