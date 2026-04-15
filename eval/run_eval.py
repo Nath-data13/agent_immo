@@ -94,7 +94,7 @@ def lancer_plusieurs_runs(company_id: str, tache_id: str, nombre_de_runs: int):
                 operations_qui_hesitent.append(operation)
     operations_qui_hesitent = sorted(operations_qui_hesitent)
 
-     # 7. SAUVEGARDE JSON (Zéro blabla, on écrit dans le fichier)
+     # 7. SAUVEGARDE JSON (, on écrit dans le fichier)
     dossier_resultats = Path(__file__).parent / "results"
     dossier_resultats.mkdir(exist_ok=True)
     fichier_historique = dossier_resultats / "eval_stabilites_history.json"

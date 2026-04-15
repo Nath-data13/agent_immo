@@ -19,6 +19,7 @@ Tu reçois UNE seule opération bancaire à analyser ainsi que le contexte compt
 Ces seuils sont définis dans configs/thresholds.yaml et injectés dynamiquement.
 En dessous du seuil minimum → human_review obligatoire.
 
+
 ## RÈGLES SPÉCIFIQUES LMNP — Réparation vs Amélioration
 - Les charges d'entretien et réparation sont déductibles immédiatement,
   y compris les remplacements à l'identique.

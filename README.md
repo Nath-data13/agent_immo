@@ -8,6 +8,38 @@ Avec le volume de la base client, ce traitement manuel n'est plus tenable.
 
 ---
 
+## Prérequis
+
+- Python 3.10+
+- pip
+- Accès à une clé API LLM (Anthropic / OpenAI)
+
+---
+
+## lancement du projet
+```bash
+# cloner le projet
+git clone https://github.com/Nath-data13/agent_immo.git
+
+# se placer dans le dossier du projet
+cd agent_immo
+
+# créer un environnement virtuel
+python -m venv venv_immo
+
+# activer l'environnement 
+# windows
+.\venv_immo\Scripts\activate   
+# Mac /Linux
+source venv_immo/bin/activate
+
+# installer les dépendances
+pip install -r requirements.txt         
+
+```
+
+---
+
 ## Partie 1 — Approche agentique
 
 ### Principe directeur
@@ -16,9 +48,9 @@ Séparer strictement ce qui relève du **jugement** (LLM) de ce qui relève de l
 ### Étapes de conception et déploiement
 
 **Phase 1 — Cadrage**
-- Identifier les règles métier (seuils d'immobilisation par type d'entreprise, PCG)
+- Identifier les règles métier (seuils d'immobilisation par type d'entreprise, catégorie_comptable)
 - Définir les 5 décisions possibles : `charge_confirmed`, `reclassification`, `split_operation`, `request_client_info`, `human_review`
-- Définir les cas où l'humain garde la main (ambiguïté, information manquante, doute PCG)
+- Définir les cas où l'humain garde la main (ambiguïté, information manquante, doute sur catégorie)
 
 **Phase 2 — Construction**
 - Modéliser le flux : collecte contexte → analyse LLM → exécution
@@ -26,13 +58,14 @@ Séparer strictement ce qui relève du **jugement** (LLM) de ce qui relève de l
 - Construire la ground truth (9 opérations annotées avec justification)
 
 **Phase 3 — Évaluation avant déploiement**
-- Mesurer recall_strict, recall_système, escalade_inutile, variance
+- Mesurer recall_strict, recall_système, escalade_inutile, 
 - Seuil minimum : recall_strict >= 90%, escalade_inutile <= 10%
 
 **Phase 4 — Production**
 - Seuils de confiance configurables (thresholds.yaml) sans toucher au code
 - Logging dans Neon DB pour traçabilité de chaque décision
 - Checkpoint pour reprise automatique sur crash
+- évolution future : mise en place de LLMProvider pour gérer les différents LLM
 
 ### Maîtrise de ce que fait l'agent
 Toute décision est **structurée via un tool `soumettre_decision`** — le LLM ne peut pas
@@ -89,7 +122,8 @@ python -m agent.orchestrator
 | `request_client_info` | Information manquante | Message client |
 | `human_review` | Cas ambigu ou conf < 0.70 | Alerte comptable |
 
-### Intégration avec l'existant Dougs
+### Intégration cible avec l'existant Dougs
+Ce prototype simule l'intégration finalE dans l'écosystéme de production.
 - L'agent s'intègre via le **serveur MCP Dougs** — chaque tool correspond à un appel API interne
 - La tâche est créée automatiquement par le système Dougs et clôturée par l'agent si tout est résolu
 - Les cas `human_review` restent dans la queue du comptable avec la raison d'escalade
@@ -166,21 +200,31 @@ agent/
 configs/
 └── thresholds.yaml       # Seuils de confiance configurables
 
+data/
+├── categories.json       # données des catégories comptables 
+├── documents.json        # données du détail des factures 
+├── entreprise.json       # données de l'entreprise
+└── operations_cpte.json  # données de l'opération      
+
 prompts/
 ├── agent_analyse/        # Prompt versionné (current.txt + v1.0.txt)
 └── critic_agent/         # Prompt critic versionné
 
 RAG/
-├── regles_generales.md   # Règles communes
-├── regles_sarl.md        # Seuil 500€ HT, PCG 311-3
-└── regles_lmnp.md        # Seuil 500€ TTC, réparation vs amélioration
+├── categories_cpta.md     # catégorie comptable
+├── regles_generales.md    # Règles communes
+├── regles_sarl.md         # Seuil 500€ HT, PCG 311-3
+└── regles_lmnp.md         # Seuil 500€ TTC, réparation vs amélioration
 
 eval/
-├── data/ground_truth.json  # 9 opérations annotées
-├── compute_metrics.py      # Recall strict, recall système, variance
-├── compare_runs.py         # Comparaison N runs
-├── run_eval.py             # Lance N runs successifs
-└── analysis.ipynb          # Visualisation des performances
+├──checkpoints/                 # sauvegarde temporaire du run en action        
+├── data/ground_truth.json      # 9 opérations annotées
+├── outputs/run_v1.0.json       # sauvegarde des runs
+├── results/compute_metrics.py  # Recall strict, recall système
+├── results/compare_runs.py     # Comparaison N runs
+├── results/run_eval.py         # Lance N runs successifs
+└── results/analysis.ipynb      # Visualisation des performances
+
 
 tests/
 ├── test_tools.py           # Tests tools de collecte
@@ -188,9 +232,14 @@ tests/
 └── test_checkpoint.py      # Tests reprise sur crash
 
 logger.py                   # Logging Neon DB (traçabilité production)
+monitoring.py               # Surveillance automatique des performances post-run  
+requirements.txt            # dépendance du projet              
+.env                        # variables d'environnement 
+.gitignore                      
+
 ```
 
-## Lancement
+## Lancement de l'agent et des éval
 
 ```bash
 # Lancer l'agent
@@ -201,6 +250,9 @@ python eval/compute_metrics.py
 
 # Comparer N runs
 python eval/compare_runs.py --last 5 --company company_1
+
+# lancer l'évaluation compléte sur 3 run
+python eval/run_eval.py
 
 # Tests unitaires (sans API, sans coût)
 pytest tests/ -v
